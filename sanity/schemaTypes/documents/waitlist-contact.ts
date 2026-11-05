@@ -1,7 +1,14 @@
 import { EnvelopeIcon } from "@sanity/icons";
 import { defineField, defineType } from "sanity";
 
+import { formatSaltLakeTime, WAITLIST_TIME_ZONE } from "@/lib/waitlist-time";
+
 export const WAITLIST_CONTACT_TYPE = "waitlistContact";
+
+const saltLakeDateTime = {
+  displayTimeZone: WAITLIST_TIME_ZONE,
+  allowTimeZoneSwitch: false,
+} as const;
 
 export const waitlistContact = defineType({
   name: WAITLIST_CONTACT_TYPE,
@@ -74,6 +81,7 @@ export const waitlistContact = defineType({
       title: "Consented at",
       type: "datetime",
       readOnly: true,
+      options: saltLakeDateTime,
       validation: (rule) => rule.required(),
     }),
     defineField({
@@ -81,6 +89,7 @@ export const waitlistContact = defineType({
       title: "Last submitted at",
       type: "datetime",
       readOnly: true,
+      options: saltLakeDateTime,
     }),
     defineField({
       name: "submissionCount",
@@ -112,7 +121,12 @@ export const waitlistContact = defineType({
     },
     prepare: ({ title, city, consentedAt }) => ({
       title,
-      subtitle: [city, consentedAt].filter(Boolean).join(" · "),
+      subtitle: [
+        city,
+        formatSaltLakeTime(typeof consentedAt === "string" ? consentedAt : undefined),
+      ]
+        .filter(Boolean)
+        .join(" · "),
     }),
   },
 });

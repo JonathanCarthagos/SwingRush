@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { definePlugin, useClient } from "sanity";
 
+import { formatSaltLakeTime } from "@/lib/waitlist-time";
 import { apiVersion } from "@/sanity/env";
 
 interface WaitlistExportRow {
@@ -81,10 +82,17 @@ function csvCell(value: unknown) {
   return `"${text.replaceAll('"', '""')}"`;
 }
 
+function exportCell(column: (typeof COLUMNS)[number], row: WaitlistExportRow) {
+  if (column === "consentedAt" || column === "lastSubmittedAt") {
+    return formatSaltLakeTime(row[column]);
+  }
+  return row[column];
+}
+
 function toCsv(rows: readonly WaitlistExportRow[]) {
   const header = COLUMNS.join(",");
   const body = rows.map((row) =>
-    COLUMNS.map((column) => csvCell(row[column])).join(","),
+    COLUMNS.map((column) => csvCell(exportCell(column, row))).join(","),
   );
   return [header, ...body].join("\n");
 }
