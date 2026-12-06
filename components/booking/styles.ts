@@ -1,0 +1,52 @@
+// Type and spacing ramps for the booking screens, from the mobile frame (402px) through the
+// tablet range to the desktop frame (1280px and up). Sizes are in rem so they follow the
+// site-wide scale above 1680px. Keep each value a complete literal for the Tailwind scanner.
+
+/** Same container as the city page. */
+export const CONTAINER =
+  "mx-auto w-full max-w-[105rem] px-4 min-[768px]:px-tablet-gutter min-[1280px]:px-desktop-gutter";
+
+/** Step title: 36px → 60px. */
+export const STEP_TITLE =
+  "font-display text-[2.25rem] uppercase leading-[0.95] min-[768px]:text-[clamp(2.25rem,4.6875vw,3.75rem)] min-[1280px]:text-[3.75rem] min-[1280px]:leading-[0.9]";
+
+/** Big display moments (city name, confirmation): 50px → 75px. */
+export const DISPLAY_TITLE =
+  "font-display text-[3.125rem] uppercase leading-[0.86] min-[768px]:text-[clamp(3.125rem,calc(0.78125rem+4.8828125vw),4.6875rem)] min-[1280px]:text-[4.6875rem] min-[1280px]:leading-[0.84]";
+
+/** Card and group titles: 28px → 40px. */
+export const CARD_TITLE =
+  "font-display text-[1.75rem] uppercase leading-[0.95] min-[768px]:text-[clamp(1.75rem,calc(0.625rem+2.34375vw),2.5rem)] min-[1280px]:text-[2.5rem]";
+
+export const BODY = "font-body text-ramp-body leading-[1.3] tracking-body";
+
+/** Secondary copy: 15px → 18px. */
+export const SMALL =
+  "font-body text-[0.9375rem] leading-[1.35] tracking-body min-[768px]:text-[clamp(0.9375rem,calc(0.65625rem+0.5859vw),1.125rem)] min-[1280px]:text-[1.125rem]";
+
+/** Mono labels and status lines: 12px → 15px. */
+export const LABEL =
+  "font-nav text-[0.75rem] uppercase leading-[1.2] tracking-[0.08em] min-[768px]:text-[clamp(0.75rem,calc(0.46875rem+0.5859vw),0.9375rem)] min-[1280px]:text-[0.9375rem]";
+
+/** Gap between blocks inside a step: 32px → 56px. */
+export const STACK_GAP =
+  "gap-8 min-[768px]:gap-[clamp(2rem,calc(-0.25rem+4.6875vw),3.5rem)] min-[1280px]:gap-14";
+
+/** Selectable tile or card: thin white frame, brand fill when chosen. */
+export const CHOICE_FRAME =
+  "border border-white/35 bg-transparent text-white [transition:background-color_220ms_cubic-bezier(0.23,1,0.32,1),border-color_220ms_cubic-bezier(0.23,1,0.32,1),color_220ms_cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none [@media(hover:hover)]:hover:border-white peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-white peer-checked:border-brand peer-checked:bg-brand peer-disabled:cursor-not-allowed peer-disabled:border-white/15 peer-disabled:text-white/35 [@media(hover:hover)]:peer-disabled:hover:border-white/15";
+
+/**
+ * White field like the waitlist, compact for long forms. The display face is slanted, so
+ * letters like A, H and y reach about 0.06em left of where the text starts, and browsers clip
+ * an input's text at that edge. The 0.12em indent keeps the first letter whole.
+ */
+export const FIELD_BOX =
+  "block h-[3.25rem] w-full rounded-none border-0 bg-white px-3 indent-[0.12em] font-display text-[1.375rem] uppercase leading-[1.6] text-black caret-brand outline-none placeholder:text-black/35 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white min-[768px]:h-[clamp(3.25rem,calc(1.375rem+3.90625vw),4.5rem)] min-[768px]:px-[clamp(0.75rem,calc(0.375rem+0.78125vw),1rem)] min-[768px]:text-[clamp(1.375rem,calc(0.53125rem+1.7578vw),1.9375rem)] min-[1280px]:h-[4.5rem] min-[1280px]:px-4 min-[1280px]:text-[1.9375rem] [color-scheme:light] autofill:shadow-[inset_0_0_0_100rem_#fff] aria-invalid:shadow-[inset_0_-0.375rem_0_#f92524]";
+
+/** Field error line, same red as the waitlist errors. */
+export const FIELD_ERROR =
+  "font-body text-[0.9375rem] leading-[1.3] tracking-body text-brand min-[1280px]:text-[1.0625rem]";
+
+/** Mobile and tablet keep room under the content for the fixed bottom bar. */
+export const BOTTOM_BAR_CLEARANCE = "pb-36 min-[1280px]:pb-20";

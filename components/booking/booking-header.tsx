@@ -1,0 +1,176 @@
+import Image from "next/image";
+import Link from "next/link";
+
+import { cn } from "@/lib/utils";
+
+import { CONTAINER, DISPLAY_TITLE, LABEL, SMALL } from "./styles";
+import { PROGRESS_STEPS, type BookingCity, type BookingStep } from "./types";
+
+export interface BookingHeaderProps {
+  city: BookingCity;
+  step: BookingStep;
+  /**
+   * "photo" opens the flow with the arena behind the city name. "compact" keeps one line
+   * so later steps start higher on the screen.
+   */
+  variant?: "photo" | "compact";
+  /** What's chosen so far, shown beside the city in the compact header. */
+  context?: string;
+  /** Steps the visitor has already completed can be reopened from the bar. */
+  onStepSelect?: (step: BookingStep) => void;
+  showProgress?: boolean;
+}
+
+const CHANGE_CITY =
+  "underline decoration-white/40 underline-offset-4 [@media(hover:hover)]:hover:decoration-brand";
+
+export function BookingHeader({
+  city,
+  step,
+  variant = "photo",
+  context,
+  onStepSelect,
+  showProgress = true,
+}: BookingHeaderProps) {
+  return (
+    <header className="border-b border-white/15">
+      <div className="bg-brand-deep text-white">
+        <p className={cn(CONTAINER, LABEL, "py-2 text-center text-brand")}>
+          Layout preview · sample data
+          <span className="hidden min-[768px]:inline"> · nothing is booked</span>
+        </p>
+      </div>
+
+      {variant === "photo" ? (
+        <div className="relative isolate overflow-hidden">
+          <Image
+            src={city.photoSrc}
+            alt={city.photoAlt}
+            fill
+            priority
+            sizes="100vw"
+            className="-z-10 object-cover"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,#000_0%,rgb(0_0_0/0.7)_45%,rgb(0_0_0/0.25)_100%)]"
+          />
+          <div
+            className={cn(
+              CONTAINER,
+              "flex min-h-[11rem] flex-col justify-end gap-2 pt-8 pb-5 min-[768px]:min-h-[15rem] min-[768px]:gap-3 min-[1280px]:min-h-[19rem] min-[1280px]:pb-8",
+            )}
+          >
+            <p className={cn(LABEL, "text-white/85")}>
+              {city.datesLabel}
+              {city.venueName ? <span> · {city.venueName}</span> : null}
+            </p>
+            <h1 className={DISPLAY_TITLE}>{city.city}</h1>
+            <p className={cn(SMALL, "text-white/85")}>
+              <Link href="/locations" className={CHANGE_CITY}>
+                Change city
+              </Link>
+            </p>
+          </div>
+        </div>
+      ) : (
+        <div
+          className={cn(
+            CONTAINER,
+            "flex items-baseline justify-between gap-4 pt-5 min-[1280px]:pt-8",
+          )}
+        >
+          <div className="min-w-0 min-[768px]:truncate">
+            <h1 className="inline font-display text-[1.75rem] uppercase leading-none min-[1280px]:text-[2.5rem]">
+              {city.city}
+            </h1>
+            <span className={cn(SMALL, "mt-1 block text-white/70 min-[768px]:mt-0 min-[768px]:ml-3 min-[768px]:inline")}>
+              {context ?? city.datesLabel}
+            </span>
+          </div>
+          <Link href="/locations" className={cn(SMALL, CHANGE_CITY, "shrink-0 text-white/85")}>
+            Change city
+          </Link>
+        </div>
+      )}
+
+      {showProgress ? (
+        <BookingProgress step={step} onStepSelect={onStepSelect} />
+      ) : (
+        <div className="pb-1" />
+      )}
+    </header>
+  );
+}
+
+/** "Step 2 of 4 · Team" with a bar per step. Done steps reopen; the Back button does the same. */
+function BookingProgress({
+  step,
+  onStepSelect,
+}: {
+  step: BookingStep;
+  onStepSelect?: (step: BookingStep) => void;
+}) {
+  const currentIndex = PROGRESS_STEPS.findIndex((item) => item.step === step);
+  const current = PROGRESS_STEPS[currentIndex];
+
+  return (
+    <nav aria-label="Booking steps" className={cn(CONTAINER, "pt-4 pb-3 min-[1280px]:pt-6 min-[1280px]:pb-5")}>
+      {current ? (
+        <p className={cn(LABEL, "text-white/60")}>
+          Step {currentIndex + 1} of {PROGRESS_STEPS.length}
+          <span className="text-white"> · {current.label}</span>
+        </p>
+      ) : null}
+      <ol className="mt-1 grid grid-cols-4 gap-1.5 min-[1280px]:gap-2">
+        {PROGRESS_STEPS.map((item, index) => {
+          const done = currentIndex > index;
+          const isCurrent = currentIndex === index;
+          const content = (
+            <>
+              <span
+                aria-hidden="true"
+                className={cn("block h-1 w-full", done || isCurrent ? "bg-brand" : "bg-white/20")}
+              />
+              <span
+                aria-hidden="true"
+                className={cn(
+                  LABEL,
+                  "mt-2 hidden text-left min-[768px]:block",
+                  isCurrent ? "text-white" : done ? "text-white/80" : "text-white/40",
+                )}
+              >
+                {index + 1} {item.label}
+              </span>
+            </>
+          );
+          return (
+            <li key={item.step} className="min-w-0">
+              {done && onStepSelect ? (
+                <button
+                  type="button"
+                  onClick={() => onStepSelect(item.step)}
+                  className="block w-full cursor-pointer py-3 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white min-[768px]:py-2"
+                >
+                  <span className="sr-only">Back to {item.label}</span>
+                  {content}
+                </button>
+              ) : (
+                <div
+                  aria-current={isCurrent ? "step" : undefined}
+                  className="py-3 min-[768px]:py-2"
+                >
+                  <span className="sr-only">
+                    {item.label}
+                    {isCurrent ? ", current step" : ""}
+                  </span>
+                  {content}
+                </div>
+              )}
+            </li>
+          );
+        })}
+      </ol>
+    </nav>
+  );
+}
