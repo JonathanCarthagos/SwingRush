@@ -95,9 +95,11 @@ export function StepTeeTime({
 
       <fieldset className="min-w-0">
         <legend className={cn(LABEL, "mb-3 text-white/60")}>Day</legend>
+        {/* Only sideways gestures belong to the strip. A vertical wheel stays with the desktop
+            smooth scroll, so the page keeps moving while the pointer is over the days. */}
         <div
           className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] min-[768px]:mx-0 min-[768px]:px-0"
-          data-lenis-prevent
+          data-lenis-prevent-horizontal
         >
           {days.map((candidate) => {
             const parts = dayParts(candidate.date);
