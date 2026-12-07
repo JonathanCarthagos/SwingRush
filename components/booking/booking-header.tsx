@@ -44,6 +44,9 @@ export function BookingHeader({
       </div>
 
       {variant === "photo" ? (
+        // The photo is a 16:9 frame of people walking a tunnel. Kept to about 3:1 from tablet up
+        // and anchored near the top, the band shows their heads and the LEADERS board instead
+        // of cutting them at the waist. Only the first step uses this header.
         <div className="relative isolate overflow-hidden">
           <Image
             src={city.photoSrc}
@@ -51,7 +54,7 @@ export function BookingHeader({
             fill
             priority
             sizes="100vw"
-            className="-z-10 object-cover"
+            className="-z-10 object-cover object-[50%_22%]"
           />
           <div
             aria-hidden="true"
@@ -60,7 +63,7 @@ export function BookingHeader({
           <div
             className={cn(
               CONTAINER,
-              "flex min-h-[11rem] flex-col justify-end gap-2 pt-8 pb-5 min-[768px]:min-h-[15rem] min-[768px]:gap-3 min-[1280px]:min-h-[19rem] min-[1280px]:pb-8",
+              "flex min-h-[11rem] flex-col justify-end gap-2 pt-8 pb-5 min-[768px]:min-h-[max(15rem,31vw)] min-[768px]:gap-3 min-[1280px]:min-h-[28rem] min-[1280px]:pb-8",
             )}
           >
             <p className={cn(LABEL, "text-white/85")}>
