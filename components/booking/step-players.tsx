@@ -175,7 +175,7 @@ function Checkbox({
         required={required}
         checked={checked}
         onChange={onChange ? (event) => onChange(event.target.checked) : undefined}
-        className="mt-[0.2em] size-5 shrink-0 accent-brand outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+        className="mt-[0.2em] size-5 shrink-0 accent-brand outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-4 focus-visible:outline-white"
       />
       <span>{children}</span>
     </label>

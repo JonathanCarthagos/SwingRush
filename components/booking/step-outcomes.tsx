@@ -57,7 +57,7 @@ export function StepPayment({ city, days, selection, onBack }: StepPaymentProps)
           onClick={onBack}
           className={cn(
             LABEL,
-            "min-h-11 text-white/70 underline decoration-white/40 underline-offset-4 outline-none focus-visible:outline-2 focus-visible:outline-white [@media(hover:hover)]:hover:text-white",
+            "min-h-11 text-white/70 underline decoration-white/40 underline-offset-4 outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-white [@media(hover:hover)]:hover:text-white",
           )}
         >
           Back to players

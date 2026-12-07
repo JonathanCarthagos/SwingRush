@@ -68,15 +68,21 @@ function sampleSlots(date: IsoDate, dayIndex: number): TeeTimeSlot[] {
   return slots;
 }
 
+/** True when the city has a short confirmed range to build the sample tee times on. */
+export function hasConfirmedDates(
+  dates: LocationDateRange | undefined,
+  displayComingSoon: boolean,
+): dates is LocationDateRange {
+  return !displayComingSoon && !!dates && eachDay(dates).length > 0;
+}
+
 /** Uses the city's real dates when it has a short confirmed range, otherwise the sample dates. */
 export function buildSampleDays(
   dates: LocationDateRange | undefined,
   displayComingSoon: boolean,
 ): BookingDay[] {
-  const range = !displayComingSoon && dates ? dates : SAMPLE_DATES;
-  const days = eachDay(range);
-  const usable = days.length > 0 ? days : eachDay(SAMPLE_DATES);
-  return usable.map((date, index) => ({ date, slots: sampleSlots(date, index) }));
+  const range = hasConfirmedDates(dates, displayComingSoon) ? dates : SAMPLE_DATES;
+  return eachDay(range).map((date, index) => ({ date, slots: sampleSlots(date, index) }));
 }
 
 export const DIVISIONS = [

@@ -63,7 +63,7 @@ export function MobileBar({
             aria-expanded={open}
             aria-controls="booking-summary-sheet"
             onClick={() => setOpen((value) => !value)}
-            className="flex min-h-11 min-w-0 flex-1 flex-col items-start text-left outline-none focus-visible:outline-2 focus-visible:outline-white"
+            className="flex min-h-11 min-w-0 flex-1 flex-col items-start text-left outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-white"
           >
             <span
               className={cn(

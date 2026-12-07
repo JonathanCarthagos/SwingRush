@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { COMING_SOON_DATE_LABEL, formatLocationDateRange } from "@/lib/format-location-date";
 import { getLocationRoute } from "@/lib/cms/locations";
 
-import { buildSampleDays } from "./fixtures";
+import { buildSampleDays, hasConfirmedDates } from "./fixtures";
 import type { BookingCity, BookingDay } from "./types";
 
 /** Reads the city's name, venue and dates (read-only) and builds the sample tee times around them. */
@@ -15,6 +15,9 @@ export async function getBookingCity(
 
   const content = route.status === "sales" ? route.detail : route.waitlist;
   const days = buildSampleDays(content.dates, content.displayComingSoon);
+  // A city without announced dates still gets tee times so the layout can be reviewed, but the
+  // header says "Coming Soon" like the city page and the first step says the days are samples.
+  const sampleDates = !hasConfirmedDates(content.dates, content.displayComingSoon);
   const first = days[0]?.date;
   const last = days[days.length - 1]?.date;
 
@@ -24,9 +27,10 @@ export async function getBookingCity(
       city: content.city,
       venueName: content.venueName || undefined,
       datesLabel:
-        first && last
+        !sampleDates && first && last
           ? formatLocationDateRange({ startDate: first, endDate: last })
           : COMING_SOON_DATE_LABEL,
+      sampleDates,
       photoSrc: content.hero.posterSrc,
       photoAlt: content.hero.ariaLabel,
     },

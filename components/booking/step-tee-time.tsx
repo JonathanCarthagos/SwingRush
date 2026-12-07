@@ -41,6 +41,8 @@ export interface StepTeeTimeProps {
   /** Shows the "just sold out" notice with the nearest open times. */
   soldOutSlot?: TeeTimeSlot;
   loading?: boolean;
+  /** City name when its dates aren't announced and the days shown are samples. */
+  sampleDatesFor?: string;
 }
 
 export function StepTeeTime({
@@ -51,6 +53,7 @@ export function StepTeeTime({
   onSlotChange,
   soldOutSlot,
   loading = false,
+  sampleDatesFor,
 }: StepTeeTimeProps) {
   const day = days.find((candidate) => candidate.date === date) ?? days[0];
   const [chosenPeriod, setChosenPeriod] = useState<PeriodLabel>();
@@ -88,6 +91,9 @@ export function StepTeeTime({
         <h2 className={STEP_TITLE}>Pick your tee time</h2>
         <p className={cn(SMALL, "max-w-[40rem] text-white/75")}>
           Tee times run every 15 minutes.
+          {sampleDatesFor ? (
+            <> {sampleDatesFor} dates aren’t announced yet, so these are sample days.</>
+          ) : null}
         </p>
       </div>
 
@@ -142,6 +148,8 @@ export function StepTeeTime({
         <div className="flex flex-col gap-4">
           <fieldset className="min-w-0">
             <legend className={cn(LABEL, "mb-3 text-white/60")}>Time of day</legend>
+            {/* "Afternoon" needs about 77px at 13px. A third of a 360px phone leaves about 80px
+                inside the frame, so the label stays whole down to that width. */}
             <div className="grid grid-cols-3 gap-2 min-[1280px]:flex">
               {periods.map((period) => (
                 <label key={period.label} className="min-w-0 cursor-pointer">
@@ -153,8 +161,8 @@ export function StepTeeTime({
                     onChange={() => setChosenPeriod(period.label)}
                     className="peer sr-only"
                   />
-                  <span className="flex min-h-12 flex-col justify-center gap-0.5 border border-white/35 px-3 py-2 [transition:background-color_220ms_cubic-bezier(0.23,1,0.32,1),color_220ms_cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none [@media(hover:hover)]:hover:border-white peer-checked:border-white peer-checked:bg-white peer-checked:text-black peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-white min-[1280px]:w-[11rem] min-[1280px]:px-4">
-                    <span className="truncate font-body text-[0.875rem] font-medium uppercase tracking-[0.04em] min-[768px]:text-[0.9375rem] min-[768px]:tracking-[0.06em]">
+                  <span className="flex min-h-12 flex-col justify-center gap-0.5 border border-white/35 px-2.5 py-2 min-[768px]:px-3 [transition:background-color_220ms_cubic-bezier(0.23,1,0.32,1),color_220ms_cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none [@media(hover:hover)]:hover:border-white peer-checked:border-white peer-checked:bg-white peer-checked:text-black peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-white min-[1280px]:w-[11rem] min-[1280px]:px-4">
+                    <span className="truncate font-body text-[0.8125rem] font-medium uppercase tracking-[0.02em] min-[768px]:text-[0.9375rem] min-[768px]:tracking-[0.06em]">
                       {period.label}
                     </span>
                     <span className={cn(LABEL, "normal-case tracking-normal opacity-70")}>

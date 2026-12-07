@@ -63,7 +63,7 @@ export function StepTeam({
               type="checkbox"
               checked={selection.eliteConfirmed}
               onChange={(event) => onEliteConfirmChange(event.target.checked)}
-              className="mt-[0.2em] size-5 shrink-0 accent-brand outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+              className="mt-[0.2em] size-5 shrink-0 accent-brand outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-4 focus-visible:outline-white"
             />
             <span>
               Every player on this team has a handicap index under 10.

@@ -21,8 +21,10 @@ export interface BookingHeaderProps {
   showProgress?: boolean;
 }
 
+// The link text is about 18px tall. The ::before reaches 14px above and below it, so a thumb
+// gets a 46px target without the header growing.
 const CHANGE_CITY =
-  "underline decoration-white/40 underline-offset-4 [@media(hover:hover)]:hover:decoration-brand";
+  "relative underline decoration-white/40 underline-offset-4 before:absolute before:-inset-x-2 before:-inset-y-3.5 [@media(hover:hover)]:hover:decoration-brand";
 
 export function BookingHeader({
   city,
@@ -147,10 +149,11 @@ function BookingProgress({
           return (
             <li key={item.step} className="min-w-0">
               {done && onStepSelect ? (
+                // The bar is 28px tall on a phone; the ::before adds 8px above and below.
                 <button
                   type="button"
                   onClick={() => onStepSelect(item.step)}
-                  className="block w-full cursor-pointer py-3 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white min-[768px]:py-2"
+                  className="relative block w-full cursor-pointer py-3 outline-none before:absolute before:inset-x-0 before:-inset-y-2 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-white min-[768px]:py-2"
                 >
                   <span className="sr-only">Back to {item.label}</span>
                   {content}

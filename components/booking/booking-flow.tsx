@@ -228,7 +228,7 @@ export function BookingFlow({ city, days: sampleDays }: BookingFlowProps) {
                 onClick={() => goTo(previous.step)}
                 className={cn(
                   LABEL,
-                  "-mt-3 mb-5 inline-flex min-h-11 items-center gap-2 text-white/70 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white min-[1280px]:mb-6 [@media(hover:hover)]:hover:text-white",
+                  "-mt-3 mb-5 inline-flex min-h-11 items-center gap-2 text-white/70 outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-white min-[1280px]:mb-6 [@media(hover:hover)]:hover:text-white",
                 )}
               >
                 <svg
@@ -250,6 +250,7 @@ export function BookingFlow({ city, days: sampleDays }: BookingFlowProps) {
                 onSlotChange={(slotId) => update({ slotId })}
                 soldOutSlot={soldOutSlot}
                 loading={state === "loading"}
+                sampleDatesFor={city.sampleDates ? city.city : undefined}
               />
             ) : null}
             {step === "team" ? (

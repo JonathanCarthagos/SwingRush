@@ -42,7 +42,7 @@ export const CHOICE_FRAME =
  * an input's text at that edge. The 0.12em indent keeps the first letter whole.
  */
 export const FIELD_BOX =
-  "block h-[3.25rem] w-full rounded-none border-0 bg-white px-3 indent-[0.12em] font-display text-[1.375rem] uppercase leading-[1.6] text-black caret-brand outline-none placeholder:text-black/35 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white min-[768px]:h-[clamp(3.25rem,calc(1.375rem+3.90625vw),4.5rem)] min-[768px]:px-[clamp(0.75rem,calc(0.375rem+0.78125vw),1rem)] min-[768px]:text-[clamp(1.375rem,calc(0.53125rem+1.7578vw),1.9375rem)] min-[1280px]:h-[4.5rem] min-[1280px]:px-4 min-[1280px]:text-[1.9375rem] [color-scheme:light] autofill:shadow-[inset_0_0_0_100rem_#fff] aria-invalid:shadow-[inset_0_-0.375rem_0_#f92524]";
+  "block h-[3.25rem] w-full rounded-none border-0 bg-white px-3 indent-[0.12em] font-display text-[1.375rem] uppercase leading-[1.6] text-black caret-brand outline-none placeholder:text-black/35 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-4 focus-visible:outline-white min-[768px]:h-[clamp(3.25rem,calc(1.375rem+3.90625vw),4.5rem)] min-[768px]:px-[clamp(0.75rem,calc(0.375rem+0.78125vw),1rem)] min-[768px]:text-[clamp(1.375rem,calc(0.53125rem+1.7578vw),1.9375rem)] min-[1280px]:h-[4.5rem] min-[1280px]:px-4 min-[1280px]:text-[1.9375rem] [color-scheme:light] autofill:shadow-[inset_0_0_0_100rem_#fff] aria-invalid:shadow-[inset_0_-0.375rem_0_#f92524]";
 
 /** Field error line, same red as the waitlist errors. */
 export const FIELD_ERROR =

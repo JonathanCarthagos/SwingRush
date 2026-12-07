@@ -62,6 +62,8 @@ export interface BookingCity {
   city: string;
   venueName?: string;
   datesLabel: string;
+  /** The city has no announced dates, so the tee times run on the sample days. */
+  sampleDates: boolean;
   /** Arena still for the booking header and the confirmation. */
   photoSrc: string;
   photoAlt: string;

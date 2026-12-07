@@ -137,7 +137,7 @@ function EditButton({
       onClick={onEdit}
       className={cn(
         LABEL,
-        "-my-2 min-h-11 shrink-0 px-1 underline underline-offset-4 outline-none focus-visible:outline-2 [@media(hover:hover)]:hover:decoration-brand",
+        "-my-2 min-h-11 shrink-0 px-1 underline underline-offset-4 outline-none focus-visible:outline-2 focus-visible:outline-solid [@media(hover:hover)]:hover:decoration-brand",
         tone === "dark"
           ? "text-black decoration-black/40 focus-visible:outline-black"
           : "text-white decoration-white/40 focus-visible:outline-white",
