@@ -14,6 +14,12 @@ import type {
 // Sample data for the layout preview only. Real tee times, prices and availability come from
 // the ticketing provider once the layouts are approved.
 
+/**
+ * New York City shows the sample dates as its own: they are the dates planned for it, so the
+ * preview can show the flow as it will look on sale.
+ */
+export const SAMPLE_DATES_CITY = "new-york-city";
+
 /** Dates used when the city has no confirmed range yet (the New York City fallback dates). */
 const SAMPLE_DATES = {
   startDate: "2027-02-18",
