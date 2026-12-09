@@ -29,9 +29,9 @@ export function BookingSummary({
     { label: "City", value: city.city },
     { label: "Date", value: selection.date ? longDate(selection.date) : undefined },
     { label: "Tee time", value: slot ? timeLabel(slot.time) : undefined },
-    { label: "Division", value: labels.division },
-    { label: "Format", value: labels.format },
-    { label: "Category", value: labels.category },
+    { label: "Category", value: labels.division },
+    { label: "Participant Type", value: labels.format },
+    { label: "Gender", value: labels.category },
     {
       label: "Players",
       value: labels.players ? String(labels.players) : undefined,

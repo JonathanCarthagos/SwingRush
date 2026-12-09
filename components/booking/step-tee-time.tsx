@@ -88,7 +88,7 @@ export function StepTeeTime({
   return (
     <div className={cn("flex flex-col", STACK_GAP)}>
       <div className="flex flex-col gap-3">
-        <h2 className={STEP_TITLE}>Pick your tee time</h2>
+        <h2 className={STEP_TITLE}>Select start time</h2>
         <p className={cn(SMALL, "max-w-[40rem] text-white/75")}>
           Tee times run every 15 minutes.
           {sampleDatesFor ? (
@@ -147,7 +147,7 @@ export function StepTeeTime({
       ) : (
         <div className="flex flex-col gap-4">
           <fieldset className="min-w-0">
-            <legend className={cn(LABEL, "mb-3 text-white/60")}>Time of day</legend>
+            <legend className={cn(LABEL, "mb-3 text-white/60")}>Start time</legend>
             {/* "Afternoon" needs about 77px at 13px. A third of a 360px phone leaves about 80px
                 inside the frame, so the label stays whole down to that width. */}
             <div className="grid grid-cols-3 gap-2 min-[1280px]:flex">

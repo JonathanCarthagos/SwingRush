@@ -28,7 +28,7 @@ export function StepPlayers({
   return (
     <div className={cn("flex flex-col", STACK_GAP)}>
       <div className="flex flex-col gap-3">
-        <h2 className={STEP_TITLE}>Who&rsquo;s playing</h2>
+        <h2 className={STEP_TITLE}>Player Details</h2>
         <p className={cn(SMALL, "max-w-[40rem] text-white/75")}>
           Each player gets their own ticket by email. You&rsquo;re player 1.
         </p>

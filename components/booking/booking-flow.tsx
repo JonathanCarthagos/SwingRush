@@ -55,7 +55,7 @@ const STATES: readonly BookingPreviewState[] = [
 const CONTINUE_LABEL: Partial<Record<BookingStep, string>> = {
   "tee-time": "Continue",
   team: "Continue",
-  review: "Add players",
+  review: "Continue",
   players: "Continue to payment",
 };
 

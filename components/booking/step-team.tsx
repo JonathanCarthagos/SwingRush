@@ -25,14 +25,14 @@ export function StepTeam({
   return (
     <div className={cn("flex flex-col", STACK_GAP)}>
       <div className="flex flex-col gap-3">
-        <h2 className={STEP_TITLE}>Build your team</h2>
+        <h2 className={STEP_TITLE}>Select Registration</h2>
         <p className={cn(SMALL, "max-w-[40rem] text-white/75")}>
-          Choose your division, how many of you are playing, and your category.
+          Choose your category, participant type and gender.
         </p>
       </div>
 
       <fieldset className="flex min-w-0 flex-col gap-3">
-        <legend className={cn(LABEL, "mb-3 text-white/60")}>Division</legend>
+        <legend className={cn(LABEL, "mb-3 text-white/60")}>Category</legend>
         <div className="grid gap-2 min-[768px]:grid-cols-2">
           {DIVISIONS.map((division) => (
             <label key={division.value} className="cursor-pointer">
@@ -73,7 +73,7 @@ export function StepTeam({
       </fieldset>
 
       <fieldset className="flex min-w-0 flex-col">
-        <legend className={cn(LABEL, "mb-3 text-white/60")}>Format</legend>
+        <legend className={cn(LABEL, "mb-3 text-white/60")}>Participant Type</legend>
         <div className="grid gap-2 min-[768px]:grid-cols-3">
           {FORMATS.map((format) => (
             <label key={format.value} className="cursor-pointer">
@@ -117,7 +117,7 @@ export function StepTeam({
       </fieldset>
 
       <fieldset className="flex min-w-0 flex-col">
-        <legend className={cn(LABEL, "mb-3 text-white/60")}>Category</legend>
+        <legend className={cn(LABEL, "mb-3 text-white/60")}>Gender</legend>
         <div className="grid grid-cols-3 gap-2 min-[768px]:max-w-[36rem]">
           {CATEGORIES.map((category) => {
             const disabled = category.value === "mixed" && selection.format === "singles";

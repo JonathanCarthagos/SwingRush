@@ -21,7 +21,7 @@ const GROUPS = [
     title: "The flow",
     items: [
       { label: "1. Tee time", query: "step=tee-time", note: "Pick a day and a time" },
-      { label: "2. Team", query: "step=team", note: "Division, format and category" },
+      { label: "2. Team", query: "step=team", note: "Category, participant type and gender" },
       { label: "3. Review", query: "step=review", note: "The cart, with a held tee time" },
       { label: "4. Players", query: "step=players", note: "Buyer and teammates" },
       { label: "Payment handoff", query: "step=payment", note: "On the way to the secure page" },
