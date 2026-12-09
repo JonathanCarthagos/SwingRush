@@ -111,7 +111,7 @@ flowchart TD
 
 ### SEO técnico (atualizado 2026-10-15)
 
-- **Domínio canônico:** `https://www.swingrushgolf.com` via `SITE_URL` em [`lib/site.ts`](lib/site.ts) (definir também no Vercel Production).
+- **Domínio canônico:** `https://www.swingrush.com` via `SITE_URL` em [`lib/site.ts`](lib/site.ts) (definir também no Vercel Production). `swingrushgolf.com` e `www.swingrushgolf.com` redirecionam (308) para ele.
 - Existem [`app/sitemap.ts`](app/sitemap.ts) e [`app/robots.ts`](app/robots.ts).
 - JSON-LD `Organization` + `WebSite` no layout; `Event` nas cidades em sales.
 - [`public/llms.txt`](public/llms.txt) para GEO.

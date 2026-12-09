@@ -2,15 +2,15 @@
 
 > The world’s first arena golf gauntlet: ten skills challenges, hundreds of golfers, one finish line.
 
-Canonical site: https://www.swingrushgolf.com
+Canonical site: https://www.swingrush.com
 
 ## Primary pages
 
-- Home: https://www.swingrushgolf.com/
-- Skills challenges: https://www.swingrushgolf.com/challenges
-- How it works: https://www.swingrushgolf.com/how-it-works
-- Locations: https://www.swingrushgolf.com/locations
-- Join the waitlist: https://www.swingrushgolf.com/waitlist
+- Home: https://www.swingrush.com/
+- Skills challenges: https://www.swingrush.com/challenges
+- How it works: https://www.swingrush.com/how-it-works
+- Locations: https://www.swingrush.com/locations
+- Join the waitlist: https://www.swingrush.com/waitlist
 
 ## About
 
@@ -18,10 +18,10 @@ SwingRush is a timed arena golf experience. Players complete ten skills challeng
 
 ## Contact & policies
 
-- Privacy policy: https://www.swingrushgolf.com/privacy-policy
-- Terms: https://www.swingrushgolf.com/terms
+- Privacy policy: https://www.swingrush.com/privacy-policy
+- Terms: https://www.swingrush.com/terms
 
 ## Crawling
 
-- Sitemap: https://www.swingrushgolf.com/sitemap.xml
-- Robots: https://www.swingrushgolf.com/robots.txt
+- Sitemap: https://www.swingrush.com/sitemap.xml
+- Robots: https://www.swingrush.com/robots.txt

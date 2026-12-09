@@ -1,4 +1,4 @@
-const DEFAULT_SITE_URL = "https://www.swingrushgolf.com";
+const DEFAULT_SITE_URL = "https://www.swingrush.com";
 
 /** Canonical origin for metadata, sitemap, and robots. No trailing slash. */
 function resolveSiteUrl(): string {
