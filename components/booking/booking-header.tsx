@@ -14,8 +14,6 @@ export interface BookingHeaderProps {
    * so later steps start higher on the screen.
    */
   variant?: "photo" | "compact";
-  /** What's chosen so far, shown beside the city in the compact header. */
-  context?: string;
   /** Steps the visitor has already completed can be reopened from the bar. */
   onStepSelect?: (step: BookingStep) => void;
   showProgress?: boolean;
@@ -30,7 +28,6 @@ export function BookingHeader({
   city,
   step,
   variant = "photo",
-  context,
   onStepSelect,
   showProgress = true,
 }: BookingHeaderProps) {
@@ -85,14 +82,10 @@ export function BookingHeader({
             "flex items-baseline justify-between gap-4 pt-5 min-[1280px]:pt-8",
           )}
         >
-          <div className="min-w-0 min-[768px]:truncate">
-            <h1 className="inline font-display text-[1.75rem] uppercase leading-none min-[1280px]:text-[2.5rem]">
-              {city.city}
-            </h1>
-            <span className={cn(SMALL, "mt-1 block text-white/70 min-[768px]:mt-0 min-[768px]:ml-3 min-[768px]:inline")}>
-              {context ?? city.datesLabel}
-            </span>
-          </div>
+          {/* Only the city: the day and time already show in the step, the summary and the bar. */}
+          <h1 className="min-w-0 font-display text-[1.75rem] uppercase leading-none min-[1280px]:text-[2.5rem]">
+            {city.city}
+          </h1>
           <Link href="/locations" className={cn(SMALL, CHANGE_CITY, "shrink-0 text-white/85")}>
             Change city
           </Link>

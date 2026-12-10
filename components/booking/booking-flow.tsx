@@ -11,7 +11,7 @@ import type { LegalPageContent } from "@/types/legal";
 import { BookingHeader } from "./booking-header";
 import { BookingSummary } from "./booking-summary";
 import { EMPTY_SELECTION, HOLD_SECONDS, SAMPLE_SOLD_OUT, sampleSelection } from "./fixtures";
-import { findSlot, reconcileTeam, selectionLabels, shortDate, slotTimeLabel } from "./format";
+import { findSlot, reconcileTeam, selectionLabels } from "./format";
 import { HoldExpiredDialog } from "./hold-expired-dialog";
 import { HoldBadge } from "./hold-timer";
 import { MobileBar } from "./mobile-bar";
@@ -196,13 +196,6 @@ export function BookingFlow({ city, days: sampleDays, waiverText }: BookingFlowP
 
   const progressIndex = PROGRESS_STEPS.findIndex((item) => item.step === step);
   const previous = progressIndex > 0 ? PROGRESS_STEPS[progressIndex - 1] : undefined;
-  const slot = findSlot(days, selection);
-  const headerContext = [
-    selection.date ? shortDate(selection.date) : undefined,
-    slot ? slotTimeLabel(slot.time, city) : undefined,
-  ]
-    .filter(Boolean)
-    .join(" · ");
 
   const next = STEPS[STEPS.indexOf(step) + 1];
   const onContinue = () => {
@@ -219,7 +212,6 @@ export function BookingFlow({ city, days: sampleDays, waiverText }: BookingFlowP
         city={city}
         step={step}
         variant={step === "team" ? "photo" : "compact"}
-        context={headerContext || undefined}
         onStepSelect={goTo}
         showProgress={inFlow}
       />
