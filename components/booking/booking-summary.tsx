@@ -27,15 +27,15 @@ export function BookingSummary({
 
   const rows = [
     { label: "City", value: city.city },
-    { label: "Date", value: selection.date ? longDate(selection.date) : undefined },
-    { label: "Tee time", value: slot ? timeLabel(slot.time) : undefined },
-    { label: "Category", value: labels.division },
     { label: "Participant Type", value: labels.format },
+    { label: "Category", value: labels.division },
     { label: "Gender", value: labels.category },
     {
       label: "Players",
       value: labels.players ? String(labels.players) : undefined,
     },
+    { label: "Date", value: selection.date ? longDate(selection.date) : undefined },
+    { label: "Tee time", value: slot ? timeLabel(slot.time) : undefined },
   ];
 
   return (

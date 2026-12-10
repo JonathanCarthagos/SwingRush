@@ -58,8 +58,8 @@ export function StepReview({ city, days, selection, holdSeconds, onEdit }: StepR
           title="Team"
           onEdit={() => onEdit("team")}
           rows={[
-            { label: "Category", value: labels.division ?? "—" },
             { label: "Participant Type", value: labels.format ?? "—" },
+            { label: "Category", value: labels.division ?? "—" },
             { label: "Gender", value: labels.category ?? "—" },
             { label: "Players", value: labels.players ? String(labels.players) : "—" },
           ]}

@@ -1,7 +1,15 @@
 import type { IsoDate } from "@/types/location-detail";
 
 import { CATEGORIES, DIVISIONS, FORMATS, SAMPLE_PRICES } from "./fixtures";
-import type { BookingDay, BookingSelection, TeeTimeSlot } from "./types";
+import type {
+  BookingDay,
+  BookingSelection,
+  Division,
+  SoldOutRule,
+  TeamCategory,
+  TeamFormat,
+  TeeTimeSlot,
+} from "./types";
 
 const weekdayFormatter = new Intl.DateTimeFormat("en-US", {
   weekday: "short",
@@ -75,6 +83,91 @@ export function findSlot(
 export function teamPrice(selection: BookingSelection) {
   if (!selection.division || !selection.format) return undefined;
   return SAMPLE_PRICES[selection.division][selection.format];
+}
+
+/** Genders a team can enter as. A singles team has one player, so it can't be mixed. */
+export function categoriesFor(format: TeamFormat | undefined) {
+  return format === "singles"
+    ? CATEGORIES.filter((category) => category.value !== "mixed")
+    : CATEGORIES;
+}
+
+export function isCategorySoldOut(
+  rules: readonly SoldOutRule[],
+  format: TeamFormat,
+  division: Division,
+  category: TeamCategory,
+) {
+  return rules.some(
+    (rule) =>
+      rule.format === format &&
+      (rule.division === undefined || rule.division === division) &&
+      (rule.category === undefined || rule.category === category),
+  );
+}
+
+/** A division is gone for a team size once every gender in it is gone. */
+export function isDivisionSoldOut(
+  rules: readonly SoldOutRule[],
+  format: TeamFormat,
+  division: Division,
+) {
+  return categoriesFor(format).every((category) =>
+    isCategorySoldOut(rules, format, division, category.value),
+  );
+}
+
+/** A team size is gone once every division in it is gone. */
+export function isFormatSoldOut(rules: readonly SoldOutRule[], format: TeamFormat) {
+  return DIVISIONS.every((division) => isDivisionSoldOut(rules, format, division.value));
+}
+
+/**
+ * The price a team-size card can promise. Exact once the visitor has picked a division that
+ * this size still offers; otherwise the lowest price among the divisions still open, marked
+ * "from". Undefined when the size is sold out.
+ */
+export function formatPrice(
+  rules: readonly SoldOutRule[],
+  format: TeamFormat,
+  division: Division | undefined,
+): { amount: number; from: boolean } | undefined {
+  if (division && !isDivisionSoldOut(rules, format, division)) {
+    return { amount: SAMPLE_PRICES[division][format], from: false };
+  }
+  const open = DIVISIONS.filter((item) => !isDivisionSoldOut(rules, format, item.value));
+  if (open.length === 0) return undefined;
+  const amounts = open.map((item) => SAMPLE_PRICES[item.value][format]);
+  return { amount: Math.min(...amounts), from: new Set(amounts).size > 1 };
+}
+
+/**
+ * Keeps the later team choices that still exist after an earlier one changes, and drops the
+ * rest: mixed once the team is singles, and anything now sold out.
+ */
+export function reconcileTeam(
+  selection: BookingSelection,
+  rules: readonly SoldOutRule[],
+): BookingSelection {
+  const { format } = selection;
+  if (!format) return { ...selection, division: undefined, category: undefined, eliteConfirmed: false };
+  const division =
+    selection.division && !isDivisionSoldOut(rules, format, selection.division)
+      ? selection.division
+      : undefined;
+  const category =
+    division &&
+    selection.category &&
+    categoriesFor(format).some((item) => item.value === selection.category) &&
+    !isCategorySoldOut(rules, format, division, selection.category)
+      ? selection.category
+      : undefined;
+  return {
+    ...selection,
+    division,
+    category,
+    eliteConfirmed: division === "elite" ? selection.eliteConfirmed : false,
+  };
 }
 
 export function selectionLabels(selection: BookingSelection) {

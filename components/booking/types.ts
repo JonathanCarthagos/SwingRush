@@ -1,8 +1,8 @@
 import type { IsoDate } from "@/types/location-detail";
 
 export type BookingStep =
-  | "tee-time"
   | "team"
+  | "tee-time"
   | "review"
   | "players"
   | "payment"
@@ -10,8 +10,8 @@ export type BookingStep =
 
 /** Steps shown in the progress bar. Payment and confirmation sit outside it. */
 export const PROGRESS_STEPS = [
-  { step: "tee-time", label: "Tee time" },
-  { step: "team", label: "Team" },
+  { step: "team", label: "Registration" },
+  { step: "tee-time", label: "Start time" },
   { step: "review", label: "Review" },
   { step: "players", label: "Players" },
 ] as const satisfies readonly { step: BookingStep; label: string }[];
@@ -21,6 +21,7 @@ export type BookingPreviewState =
   | "default"
   | "loading"
   | "slot-sold-out"
+  | "registration-sold-out"
   | "hold-expiring"
   | "hold-expired"
   | "error"
@@ -47,6 +48,16 @@ export interface BookingDay {
 export type Division = "open" | "elite";
 export type TeamFormat = "singles" | "doubles" | "foursome";
 export type TeamCategory = "mens" | "womens" | "mixed";
+
+/**
+ * A registration that can't be bought. Leaving out the division or the gender covers every
+ * value of it, so `{ format: "foursome" }` closes all foursomes.
+ */
+export interface SoldOutRule {
+  format: TeamFormat;
+  division?: Division;
+  category?: TeamCategory;
+}
 
 export interface BookingSelection {
   date?: IsoDate;

@@ -6,6 +6,7 @@ import type {
   BookingSelection,
   Division,
   SlotAvailability,
+  SoldOutRule,
   TeamCategory,
   TeamFormat,
   TeeTimeSlot,
@@ -134,6 +135,16 @@ export const SAMPLE_PRICES: Record<Division, Record<TeamFormat, number>> = {
   open: { singles: 79, doubles: 149, foursome: 279 },
   elite: { singles: 99, doubles: 189, foursome: 359 },
 };
+
+/**
+ * Sold-out registrations for the "registration-sold-out" preview state: every foursome, elite
+ * doubles, and women's recreational doubles. Everything is open in the default state.
+ */
+export const SAMPLE_SOLD_OUT: readonly SoldOutRule[] = [
+  { format: "foursome" },
+  { format: "doubles", division: "elite" },
+  { format: "doubles", division: "open", category: "womens" },
+];
 
 export const HOLD_SECONDS = 10 * 60;
 

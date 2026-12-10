@@ -9,8 +9,8 @@ import { cn } from "@/lib/utils";
 
 import { BookingHeader } from "./booking-header";
 import { BookingSummary } from "./booking-summary";
-import { EMPTY_SELECTION, HOLD_SECONDS, sampleSelection } from "./fixtures";
-import { findSlot, selectionLabels, shortDate, timeLabel } from "./format";
+import { EMPTY_SELECTION, HOLD_SECONDS, SAMPLE_SOLD_OUT, sampleSelection } from "./fixtures";
+import { findSlot, reconcileTeam, selectionLabels, shortDate, timeLabel } from "./format";
 import { HoldExpiredDialog } from "./hold-expired-dialog";
 import { HoldBadge } from "./hold-timer";
 import { MobileBar } from "./mobile-bar";
@@ -27,11 +27,14 @@ import {
   type BookingPreviewState,
   type BookingSelection,
   type BookingStep,
+  type SoldOutRule,
 } from "./types";
 
+const NOTHING_SOLD_OUT: readonly SoldOutRule[] = [];
+
 const STEPS: readonly BookingStep[] = [
-  "tee-time",
   "team",
+  "tee-time",
   "review",
   "players",
   "payment",
@@ -42,6 +45,7 @@ const STATES: readonly BookingPreviewState[] = [
   "default",
   "loading",
   "slot-sold-out",
+  "registration-sold-out",
   "hold-expiring",
   "hold-expired",
   "error",
@@ -53,8 +57,8 @@ const STATES: readonly BookingPreviewState[] = [
 ];
 
 const CONTINUE_LABEL: Partial<Record<BookingStep, string>> = {
-  "tee-time": "Continue",
   team: "Continue",
+  "tee-time": "Continue",
   review: "Continue",
   players: "Continue to payment",
 };
@@ -66,7 +70,7 @@ const BAR_LABEL: Partial<Record<BookingStep, string>> = {
 };
 
 function parseStep(value: string | null): BookingStep {
-  return STEPS.includes(value as BookingStep) ? (value as BookingStep) : "tee-time";
+  return STEPS.includes(value as BookingStep) ? (value as BookingStep) : "team";
 }
 
 function parseState(value: string | null): BookingPreviewState {
@@ -94,12 +98,12 @@ export function BookingFlow({ city, days: sampleDays }: BookingFlowProps) {
       }))
     : sampleDays;
 
-  // Screens opened straight from the review page start with a sample booking filled in.
+  // The flow opens empty on Registration. Later screens opened straight from the review page
+  // start with a sample booking filled in, and Start time starts with the team but no time.
   const [selection, setSelection] = useState<BookingSelection>(() => {
-    if (state === "slot-sold-out") return { ...sampleSelection(sampleDays), slotId: undefined };
-    return step === "tee-time"
-      ? { ...EMPTY_SELECTION, date: sampleDays[0]?.date }
-      : sampleSelection(sampleDays);
+    if (step === "team") return EMPTY_SELECTION;
+    if (step === "tee-time") return { ...sampleSelection(sampleDays), slotId: undefined };
+    return sampleSelection(sampleDays);
   });
   const [termsAccepted, setTermsAccepted] = useState(false);
 
@@ -129,6 +133,11 @@ export function BookingFlow({ city, days: sampleDays }: BookingFlowProps) {
   const update = (patch: Partial<BookingSelection>) =>
     setSelection((current) => ({ ...current, ...patch }));
 
+  // "Registration sold out" closes a few sample registrations so the sold-out cards show.
+  const soldOut = state === "registration-sold-out" ? SAMPLE_SOLD_OUT : NOTHING_SOLD_OUT;
+  const updateTeam = (patch: Partial<BookingSelection>) =>
+    setSelection((current) => reconcileTeam({ ...current, ...patch }, soldOut));
+
   if (state === "city-sold-out" || state === "not-on-sale") {
     return (
       <>
@@ -147,15 +156,15 @@ export function BookingFlow({ city, days: sampleDays }: BookingFlowProps) {
     : undefined;
 
   const canContinue =
-    step === "tee-time"
-      ? Boolean(selection.slotId)
-      : step === "team"
-        ? Boolean(
+    step === "team"
+      ? Boolean(
+          selection.format &&
             selection.division &&
-              selection.format &&
-              selection.category &&
-              (selection.division !== "elite" || selection.eliteConfirmed),
-          )
+            selection.category &&
+            (selection.division !== "elite" || selection.eliteConfirmed),
+        )
+      : step === "tee-time"
+        ? Boolean(selection.slotId)
         : step === "players"
           ? termsAccepted
           : true;
@@ -163,16 +172,16 @@ export function BookingFlow({ city, days: sampleDays }: BookingFlowProps) {
   // Says what's still missing, so a disabled Continue never leaves the visitor guessing.
   const blockedReason = canContinue
     ? undefined
-    : step === "tee-time"
-      ? "Pick a tee time"
-      : step === "team"
-        ? !selection.division
+    : step === "team"
+      ? !selection.format
+        ? "Choose your team"
+        : !selection.division
           ? "Choose a category"
-          : !selection.format
-            ? "Choose a participant type"
-            : !selection.category
-              ? "Choose a gender"
-              : "Confirm the Elite handicap"
+          : !selection.category
+            ? "Choose a gender"
+            : "Confirm the Elite handicap"
+      : step === "tee-time"
+        ? "Pick a start time"
         : step === "players"
           ? "Accept the terms"
           : undefined;
@@ -201,7 +210,7 @@ export function BookingFlow({ city, days: sampleDays }: BookingFlowProps) {
       <BookingHeader
         city={city}
         step={step}
-        variant={step === "tee-time" ? "photo" : "compact"}
+        variant={step === "team" ? "photo" : "compact"}
         context={headerContext || undefined}
         onStepSelect={goTo}
         showProgress={inFlow}
@@ -256,16 +265,9 @@ export function BookingFlow({ city, days: sampleDays }: BookingFlowProps) {
             {step === "team" ? (
               <StepTeam
                 selection={selection}
-                onDivisionChange={(division) => update({ division, eliteConfirmed: false })}
-                onFormatChange={(format) =>
-                  update({
-                    format,
-                    category:
-                      format === "singles" && selection.category === "mixed"
-                        ? undefined
-                        : selection.category,
-                  })
-                }
+                soldOut={soldOut}
+                onFormatChange={(format) => updateTeam({ format })}
+                onDivisionChange={(division) => updateTeam({ division, eliteConfirmed: false })}
                 onCategoryChange={(category) => update({ category })}
                 onEliteConfirmChange={(eliteConfirmed) => update({ eliteConfirmed })}
               />
@@ -303,7 +305,7 @@ export function BookingFlow({ city, days: sampleDays }: BookingFlowProps) {
                 city={city}
                 days={days}
                 selection={selection}
-                onRetry={() => goTo("tee-time")}
+                onRetry={() => goTo("team")}
               />
             ) : null}
           </div>
