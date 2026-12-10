@@ -32,7 +32,8 @@ export function BookingHeader({
   showProgress = true,
 }: BookingHeaderProps) {
   return (
-    <header className="border-b border-white/15">
+    // No bottom border: the progress line already closes the header.
+    <header>
       <div className="bg-brand-deep text-white">
         <p className={cn(CONTAINER, LABEL, "py-2 text-center text-brand")}>
           Layout preview · sample data
