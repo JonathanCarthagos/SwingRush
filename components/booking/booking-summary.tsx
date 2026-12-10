@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
 
-import { findSlot, longDate, price, selectionLabels, teamPrice, timeLabel } from "./format";
+import { findSlot, longDate, price, selectionLabels, slotTimeLabel, teamPrice } from "./format";
 import { CARD_TITLE, LABEL, SMALL } from "./styles";
 import type { BookingCity, BookingDay, BookingSelection } from "./types";
 
@@ -35,7 +35,7 @@ export function BookingSummary({
       value: labels.players ? String(labels.players) : undefined,
     },
     { label: "Date", value: selection.date ? longDate(selection.date) : undefined },
-    { label: "Tee time", value: slot ? timeLabel(slot.time) : undefined },
+    { label: "Tee time", value: slot ? slotTimeLabel(slot.time, city) : undefined },
   ];
 
   return (

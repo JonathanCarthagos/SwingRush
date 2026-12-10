@@ -6,7 +6,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 import { BookingSummary, type BookingSummaryProps } from "./booking-summary";
-import { findSlot, price, selectionLabels, teamPrice, timeLabel } from "./format";
+import { findSlot, price, selectionLabels, slotTimeLabel, teamPrice } from "./format";
 import { HoldBadge } from "./hold-timer";
 import { LABEL } from "./styles";
 
@@ -33,7 +33,7 @@ export function MobileBar({
   const slot = findSlot(summary.days, summary.selection);
   const labels = selectionLabels(summary.selection);
   const total = teamPrice(summary.selection);
-  const line = [slot ? timeLabel(slot.time) : undefined, labels.format]
+  const line = [slot ? slotTimeLabel(slot.time, summary.city) : undefined, labels.format]
     .filter(Boolean)
     .join(" · ");
 

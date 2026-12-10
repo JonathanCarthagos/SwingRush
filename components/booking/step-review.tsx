@@ -6,8 +6,8 @@ import {
   price,
   pricePerPlayer,
   selectionLabels,
+  slotTimeLabel,
   teamPrice,
-  timeLabel,
 } from "./format";
 import { HoldTimer } from "./hold-timer";
 import { CARD_TITLE, LABEL, SMALL, STACK_GAP, STEP_TITLE } from "./styles";
@@ -48,7 +48,7 @@ export function StepReview({ city, days, selection, holdSeconds, onEdit }: StepR
               {selection.date ? longDate(selection.date) : "—"}
               <span className="block text-brand min-[768px]:inline">
                 <span className="hidden min-[768px]:inline"> · </span>
-                {slot ? timeLabel(slot.time) : "—"}
+                {slot ? slotTimeLabel(slot.time, city) : "—"}
               </span>
             </p>
           </div>

@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 import { BookingHeader } from "./booking-header";
 import { BookingSummary } from "./booking-summary";
 import { EMPTY_SELECTION, HOLD_SECONDS, SAMPLE_SOLD_OUT, sampleSelection } from "./fixtures";
-import { findSlot, reconcileTeam, selectionLabels, shortDate, timeLabel } from "./format";
+import { findSlot, reconcileTeam, selectionLabels, shortDate, slotTimeLabel } from "./format";
 import { HoldExpiredDialog } from "./hold-expired-dialog";
 import { HoldBadge } from "./hold-timer";
 import { MobileBar } from "./mobile-bar";
@@ -101,7 +101,9 @@ export function BookingFlow({ city, days: sampleDays }: BookingFlowProps) {
   // The flow opens empty on Registration. Later screens opened straight from the review page
   // start with a sample booking filled in, and Start time starts with the team but no time.
   const [selection, setSelection] = useState<BookingSelection>(() => {
-    if (step === "team") return EMPTY_SELECTION;
+    // The day picker opens on the first day, so the selection starts on it too; otherwise a
+    // time picked without touching the days would never be found.
+    if (step === "team") return { ...EMPTY_SELECTION, date: sampleDays[0]?.date };
     if (step === "tee-time") return { ...sampleSelection(sampleDays), slotId: undefined };
     return sampleSelection(sampleDays);
   });
@@ -191,7 +193,7 @@ export function BookingFlow({ city, days: sampleDays }: BookingFlowProps) {
   const slot = findSlot(days, selection);
   const headerContext = [
     selection.date ? shortDate(selection.date) : undefined,
-    slot ? timeLabel(slot.time) : undefined,
+    slot ? slotTimeLabel(slot.time, city) : undefined,
   ]
     .filter(Boolean)
     .join(" · ");
@@ -260,6 +262,7 @@ export function BookingFlow({ city, days: sampleDays }: BookingFlowProps) {
                 soldOutSlot={soldOutSlot}
                 loading={state === "loading"}
                 sampleDatesFor={city.sampleDates ? city.city : undefined}
+                timeZone={city.timeZone}
               />
             ) : null}
             {step === "team" ? (

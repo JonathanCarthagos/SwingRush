@@ -2,6 +2,7 @@ import type { IsoDate } from "@/types/location-detail";
 
 import { CATEGORIES, DIVISIONS, FORMATS, SAMPLE_PRICES } from "./fixtures";
 import type {
+  BookingCity,
   BookingDay,
   BookingSelection,
   Division,
@@ -65,6 +66,35 @@ export function timeParts(time: string) {
 export function timeLabel(time: string) {
   const { clock, period } = timeParts(time);
   return `${clock} ${period}`;
+}
+
+const zoneNameCache = new Map<string, { short: string; long: string }>();
+
+function zonePart(timeZone: string, style: "shortGeneric" | "longGeneric") {
+  return (
+    new Intl.DateTimeFormat("en-US", { timeZone, timeZoneName: style })
+      .formatToParts(new Date())
+      .find((part) => part.type === "timeZoneName")?.value ?? ""
+  );
+}
+
+/**
+ * The zone's generic names, the ones that hold all year: "ET" and "Eastern Time" rather than
+ * EST or EDT. Phoenix, which keeps standard time, comes back as "MST" and "Mountain Standard Time".
+ */
+export function zoneNames(timeZone: string) {
+  let names = zoneNameCache.get(timeZone);
+  if (!names) {
+    names = { short: zonePart(timeZone, "shortGeneric"), long: zonePart(timeZone, "longGeneric") };
+    zoneNameCache.set(timeZone, names);
+  }
+  return names;
+}
+
+/** A start time with its zone, "10:45 AM ET", for every place the time leaves the picker. */
+export function slotTimeLabel(time: string, city: Pick<BookingCity, "timeZone">) {
+  const label = timeLabel(time);
+  return city.timeZone ? `${label} ${zoneNames(city.timeZone).short}` : label;
 }
 
 export function price(amount: number) {

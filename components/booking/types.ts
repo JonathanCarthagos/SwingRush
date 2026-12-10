@@ -75,6 +75,8 @@ export interface BookingCity {
   datesLabel: string;
   /** The city has no announced dates, so the tee times run on the sample days. */
   sampleDates: boolean;
+  /** IANA time zone of the arena, e.g. "America/New_York". Start times are local to it. */
+  timeZone?: string;
   /** Arena still for the booking header and the confirmation. */
   photoSrc: string;
   photoAlt: string;

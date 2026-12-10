@@ -3,7 +3,7 @@ import { useState } from "react";
 import { cn } from "@/lib/utils";
 import type { IsoDate } from "@/types/location-detail";
 
-import { dayParts, timeLabel, timeParts } from "./format";
+import { dayParts, timeLabel, timeParts, zoneNames } from "./format";
 import { CHOICE_FRAME, LABEL, SMALL, STACK_GAP, STEP_TITLE } from "./styles";
 import type { BookingDay, SlotAvailability, TeeTimeSlot } from "./types";
 
@@ -43,6 +43,8 @@ export interface StepTeeTimeProps {
   loading?: boolean;
   /** City name when its dates aren't announced and the days shown are samples. */
   sampleDatesFor?: string;
+  /** IANA zone of the arena. Named once under the title so the tiles stay bare. */
+  timeZone?: string;
 }
 
 export function StepTeeTime({
@@ -54,8 +56,10 @@ export function StepTeeTime({
   soldOutSlot,
   loading = false,
   sampleDatesFor,
+  timeZone,
 }: StepTeeTimeProps) {
   const day = days.find((candidate) => candidate.date === date) ?? days[0];
+  const zone = timeZone ? zoneNames(timeZone) : undefined;
   const [chosenPeriod, setChosenPeriod] = useState<PeriodLabel>();
 
   const periods = PERIODS.map((period) => {
@@ -89,12 +93,19 @@ export function StepTeeTime({
     <div className={cn("flex flex-col", STACK_GAP)}>
       <div className="flex flex-col gap-3">
         <h2 className={STEP_TITLE}>Select start time</h2>
-        <p className={cn(SMALL, "max-w-[40rem] text-white/75")}>
-          Tee times run every 15 minutes.
-          {sampleDatesFor ? (
-            <> {sampleDatesFor} dates aren’t announced yet, so these are sample days.</>
-          ) : null}
-        </p>
+        {zone || sampleDatesFor ? (
+          <p className={cn(SMALL, "max-w-[40rem] text-white/75")}>
+            {zone ? (
+              <>
+                All times are {zone.long} ({zone.short}).
+              </>
+            ) : null}
+            {zone && sampleDatesFor ? " " : null}
+            {sampleDatesFor ? (
+              <>{sampleDatesFor} dates aren’t announced yet, so these are sample days.</>
+            ) : null}
+          </p>
+        ) : null}
       </div>
 
       {soldOutSlot ? <SoldOutNotice slot={soldOutSlot} day={day} onSlotChange={pickNearby} /> : null}

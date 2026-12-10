@@ -5,7 +5,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 import { SAMPLE_ORDER_NUMBER } from "./fixtures";
-import { findSlot, longDate, price, selectionLabels, teamPrice, timeLabel } from "./format";
+import { findSlot, longDate, price, selectionLabels, slotTimeLabel, teamPrice } from "./format";
 import { CONTAINER, DISPLAY_TITLE, LABEL, SMALL, STEP_TITLE } from "./styles";
 import type { BookingCity, BookingDay, BookingSelection } from "./types";
 
@@ -183,7 +183,7 @@ function BookingCard({
   const labels = selectionLabels(selection);
   const when = [
     selection.date ? longDate(selection.date) : undefined,
-    slot ? timeLabel(slot.time) : undefined,
+    slot ? slotTimeLabel(slot.time, city) : undefined,
   ]
     .filter(Boolean)
     .join(" · ");
