@@ -126,9 +126,14 @@ function BookingProgress({
           const isCurrent = currentIndex === index;
           const content = (
             <>
+              {/* Same weight as the dividers on the Locations page. White fills up to the
+                  current step, so red stays for the actions. */}
               <span
                 aria-hidden="true"
-                className={cn("block h-1 w-full", done || isCurrent ? "bg-brand" : "bg-white/20")}
+                className={cn(
+                  "block h-px w-full min-[1280px]:h-[1.874px]",
+                  done || isCurrent ? "bg-white" : "bg-white/35",
+                )}
               />
               <span
                 aria-hidden="true"
@@ -145,11 +150,11 @@ function BookingProgress({
           return (
             <li key={item.step} className="min-w-0">
               {done && onStepSelect ? (
-                // The bar is 28px tall on a phone; the ::before adds 8px above and below.
+                // The bar is 25px tall on a phone; the ::before adds 10px above and below for a 45px target.
                 <button
                   type="button"
                   onClick={() => onStepSelect(item.step)}
-                  className="relative block w-full cursor-pointer py-3 outline-none before:absolute before:inset-x-0 before:-inset-y-2 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-white min-[768px]:py-2"
+                  className="relative block w-full cursor-pointer py-3 outline-none before:absolute before:inset-x-0 before:-inset-y-2.5 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-white min-[768px]:py-2"
                 >
                   <span className="sr-only">Back to {item.label}</span>
                   {content}
