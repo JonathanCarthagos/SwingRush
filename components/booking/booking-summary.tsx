@@ -74,7 +74,7 @@ export function BookingSummary({
         </span>
       </div>
       <p className={cn(SMALL, "text-white/50")}>
-        Sample prices. Taxes and fees are shown on the secure payment page.
+        Sample prices. All fees are included; any taxes are shown before you pay.
       </p>
     </section>
   );

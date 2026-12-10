@@ -51,7 +51,7 @@ export function StepTeam({
       <div className="flex flex-col gap-3">
         <h2 className={STEP_TITLE}>Select Registration</h2>
         <p className={cn(SMALL, "max-w-[40rem] text-white/75")}>
-          Choose your participant type, category and gender.
+          Choose your participant type, category and gender. Prices include all fees.
         </p>
       </div>
 

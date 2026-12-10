@@ -205,8 +205,12 @@ function BookingCard({
           {labels.players ? ` · ${labels.players} ${labels.players === 1 ? "player" : "players"}` : ""}
         </p>
         {total !== undefined ? (
-          <p className="shrink-0 font-display text-[2rem] leading-none min-[1280px]:text-[2.5rem]">
-            {price(total)}
+          <p className="flex shrink-0 flex-col items-end gap-1">
+            <span className="font-display text-[2rem] leading-none min-[1280px]:text-[2.5rem]">
+              {price(total)}
+            </span>
+            {/* Prices are all-in: every mandatory fee is already in the total. */}
+            <span className={cn(LABEL, "text-white/60")}>Fees included</span>
           </p>
         ) : null}
       </div>
