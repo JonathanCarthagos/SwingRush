@@ -167,11 +167,11 @@ export function BookingFlow({ city, days: sampleDays }: BookingFlowProps) {
       ? "Pick a tee time"
       : step === "team"
         ? !selection.division
-          ? "Choose a division"
+          ? "Choose a category"
           : !selection.format
-            ? "Choose a format"
+            ? "Choose a participant type"
             : !selection.category
-              ? "Choose a category"
+              ? "Choose a gender"
               : "Confirm the Elite handicap"
         : step === "players"
           ? "Accept the terms"

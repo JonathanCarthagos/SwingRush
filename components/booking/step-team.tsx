@@ -21,6 +21,9 @@ export function StepTeam({
   onEliteConfirmChange,
 }: StepTeamProps) {
   const priceDivision = selection.division ?? "open";
+  // A singles booking has one player, so a mixed team isn't possible and the option is hidden.
+  const isSingles = selection.format === "singles";
+  const categories = isSingles ? CATEGORIES.filter((category) => category.value !== "mixed") : CATEGORIES;
 
   return (
     <div className={cn("flex flex-col", STACK_GAP)}>
@@ -118,40 +121,33 @@ export function StepTeam({
 
       <fieldset className="flex min-w-0 flex-col">
         <legend className={cn(LABEL, "mb-3 text-white/60")}>Gender</legend>
-        <div className="grid grid-cols-3 gap-2 min-[768px]:max-w-[36rem]">
-          {CATEGORIES.map((category) => {
-            const disabled = category.value === "mixed" && selection.format === "singles";
-            return (
-              <label
-                key={category.value}
-                className={disabled ? "cursor-not-allowed" : "cursor-pointer"}
+        <div
+          className={cn(
+            "grid gap-2",
+            isSingles ? "grid-cols-2 min-[768px]:max-w-[24rem]" : "grid-cols-3 min-[768px]:max-w-[36rem]",
+          )}
+        >
+          {categories.map((category) => (
+            <label key={category.value} className="cursor-pointer">
+              <input
+                type="radio"
+                name="booking-category"
+                value={category.value}
+                checked={selection.category === category.value}
+                onChange={() => onCategoryChange(category.value)}
+                className="peer sr-only"
+              />
+              <span
+                className={cn(
+                  CHOICE_FRAME,
+                  "flex h-12 items-center justify-center font-body text-[0.9375rem] font-medium uppercase tracking-[0.08em] min-[1280px]:h-14 min-[1280px]:text-[1.0625rem]",
+                )}
               >
-                <input
-                  type="radio"
-                  name="booking-category"
-                  value={category.value}
-                  checked={selection.category === category.value}
-                  disabled={disabled}
-                  onChange={() => onCategoryChange(category.value)}
-                  className="peer sr-only"
-                />
-                <span
-                  className={cn(
-                    CHOICE_FRAME,
-                    "flex h-12 items-center justify-center font-body text-[0.9375rem] font-medium uppercase tracking-[0.08em] min-[1280px]:h-14 min-[1280px]:text-[1.0625rem]",
-                  )}
-                >
-                  {category.label}
-                </span>
-              </label>
-            );
-          })}
+                {category.label}
+              </span>
+            </label>
+          ))}
         </div>
-        {selection.format === "singles" ? (
-          <p className={cn(SMALL, "mt-3 text-white/55")}>
-            Mixed teams need at least two players.
-          </p>
-        ) : null}
       </fieldset>
     </div>
   );
