@@ -17,7 +17,6 @@ import { HoldBadge } from "./hold-timer";
 import { MobileBar } from "./mobile-bar";
 import { StepConfirmation, StepPayment, CityUnavailable } from "./step-outcomes";
 import { StepPlayers } from "./step-players";
-import { StepReview } from "./step-review";
 import { StepTeam } from "./step-team";
 import { StepTeeTime } from "./step-tee-time";
 import { BOTTOM_BAR_CLEARANCE, CONTAINER, LABEL, SMALL } from "./styles";
@@ -36,7 +35,6 @@ const NOTHING_SOLD_OUT: readonly SoldOutRule[] = [];
 const STEPS: readonly BookingStep[] = [
   "team",
   "tee-time",
-  "review",
   "players",
   "payment",
   "confirmation",
@@ -60,7 +58,6 @@ const STATES: readonly BookingPreviewState[] = [
 const CONTINUE_LABEL: Partial<Record<BookingStep, string>> = {
   team: "Continue",
   "tee-time": "Continue",
-  review: "Continue",
   players: "Continue to payment",
 };
 
@@ -71,6 +68,8 @@ const BAR_LABEL: Partial<Record<BookingStep, string>> = {
 };
 
 function parseStep(value: string | null): BookingStep {
+  // Review was dropped from the flow; links to it land on the step that replaced it.
+  if (value === "review") return "players";
   return STEPS.includes(value as BookingStep) ? (value as BookingStep) : "team";
 }
 
@@ -101,7 +100,7 @@ export function BookingFlow({ city, days: sampleDays, waiverText }: BookingFlowP
       }))
     : sampleDays;
 
-  // The flow opens empty on Registration. Later screens opened straight from the review page
+  // The flow opens empty on Registration. Later screens opened straight from the layout index
   // start with a sample booking filled in, and Start time starts with the team but no time.
   const [selection, setSelection] = useState<BookingSelection>(() => {
     // The day picker opens on the first day, so the selection starts on it too; otherwise a
@@ -196,7 +195,7 @@ export function BookingFlow({ city, days: sampleDays, waiverText }: BookingFlowP
   };
 
   const inFlow = step !== "payment" && step !== "confirmation";
-  const holding = (step === "review" || step === "players") && state !== "hold-expired";
+  const holding = step === "players" && state !== "hold-expired";
   const summaryProps = { city, days, selection };
 
   return (
@@ -265,15 +264,6 @@ export function BookingFlow({ city, days: sampleDays, waiverText }: BookingFlowP
                 onCategoryChange={(category) => update({ category })}
               />
             ) : null}
-            {step === "review" ? (
-              <StepReview
-                city={city}
-                days={days}
-                selection={selection}
-                holdSeconds={holdSeconds}
-                onEdit={goTo}
-              />
-            ) : null}
             {step === "players" ? (
               <StepPlayers
                 players={players}
@@ -310,7 +300,7 @@ export function BookingFlow({ city, days: sampleDays, waiverText }: BookingFlowP
           {inFlow ? (
             <aside className="hidden min-[1280px]:sticky min-[1280px]:top-32 min-[1280px]:flex min-[1280px]:flex-col min-[1280px]:gap-6">
               {holding ? <HoldBadge seconds={holdSeconds} /> : null}
-              <BookingSummary {...summaryProps} compact={step === "review"} />
+              <BookingSummary {...summaryProps} />
               <button
                 type="button"
                 disabled={!canContinue}
@@ -338,7 +328,7 @@ export function BookingFlow({ city, days: sampleDays, waiverText }: BookingFlowP
         />
       ) : null}
 
-      {state === "hold-expired" && (step === "review" || step === "players") ? (
+      {state === "hold-expired" && step === "players" ? (
         <HoldExpiredDialog onRestart={() => goTo("tee-time")} />
       ) : null}
     </>

@@ -22,8 +22,7 @@ const GROUPS = [
     items: [
       { label: "1. Registration", query: "step=team", note: "Participant type, category and gender" },
       { label: "2. Start time", query: "step=tee-time", note: "Pick a day and a time" },
-      { label: "3. Review", query: "step=review", note: "The cart, with a held tee time" },
-      { label: "4. Players", query: "step=players", note: "Buyer and teammates" },
+      { label: "3. Players", query: "step=players", note: "Buyer and teammates, with a held tee time" },
       { label: "Payment handoff", query: "step=payment", note: "On the way to the secure page" },
       { label: "Confirmation", query: "step=confirmation", note: "Booked" },
     ],

@@ -1,6 +1,14 @@
 import { cn } from "@/lib/utils";
 
-import { findSlot, longDate, price, selectionLabels, slotTimeLabel, teamPrice } from "./format";
+import {
+  findSlot,
+  longDate,
+  price,
+  pricePerPlayer,
+  selectionLabels,
+  slotTimeLabel,
+  teamPrice,
+} from "./format";
 import { CARD_TITLE, LABEL, SMALL } from "./styles";
 import type { BookingCity, BookingDay, BookingSelection } from "./types";
 
@@ -8,8 +16,6 @@ export interface BookingSummaryProps {
   city: BookingCity;
   days: readonly BookingDay[];
   selection: BookingSelection;
-  /** Only the total, for the review step where the full booking is already on screen. */
-  compact?: boolean;
   className?: string;
 }
 
@@ -18,7 +24,6 @@ export function BookingSummary({
   city,
   days,
   selection,
-  compact = false,
   className,
 }: BookingSummaryProps) {
   const slot = findSlot(days, selection);
@@ -41,7 +46,7 @@ export function BookingSummary({
   return (
     <section aria-label="Your booking" className={cn("flex flex-col", className)}>
       <h2 className={CARD_TITLE}>Your booking</h2>
-      <dl className={cn("mt-5 flex flex-col", compact && "hidden")}>
+      <dl className="mt-5 flex flex-col">
         {rows.map((row) => (
           <div
             key={row.label}
@@ -56,8 +61,16 @@ export function BookingSummary({
       </dl>
       <div className="flex items-baseline justify-between gap-4 border-t border-white py-4">
         <span className={cn(LABEL, "text-white")}>Total</span>
-        <span className="font-display text-[2rem] leading-none min-[1280px]:text-[2.5rem]">
-          {total === undefined ? "—" : price(total)}
+        <span className="flex flex-col items-end gap-1">
+          <span className="font-display text-[2rem] leading-none min-[1280px]:text-[2.5rem]">
+            {total === undefined ? "—" : price(total)}
+          </span>
+          {/* Teams often split the bill, so the share per player sits under the total. */}
+          {total !== undefined && labels.players && labels.players > 1 ? (
+            <span className={cn(SMALL, "text-white/60")}>
+              {pricePerPlayer(total, labels.players)} per player
+            </span>
+          ) : null}
         </span>
       </div>
       <p className={cn(SMALL, "text-white/50")}>

@@ -15,7 +15,7 @@ export interface MobileBarProps extends BookingSummaryProps {
   canContinue: boolean;
   /** Replaces the "Your booking" label while Continue is disabled. */
   blockedReason?: string;
-  /** Seconds left on the held tee time, from the review step on. */
+  /** Seconds left on the held tee time, on the Players step. */
   holdSeconds?: number;
   onContinue: () => void;
 }

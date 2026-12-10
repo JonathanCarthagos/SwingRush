@@ -121,7 +121,7 @@ function BookingProgress({
           <span className="text-white"> · {current.label}</span>
         </p>
       ) : null}
-      <ol className="mt-1 grid grid-cols-4 gap-1.5 min-[1280px]:gap-2">
+      <ol className="mt-1 grid grid-cols-3 gap-1.5 min-[1280px]:gap-2">
         {PROGRESS_STEPS.map((item, index) => {
           const done = currentIndex > index;
           const isCurrent = currentIndex === index;

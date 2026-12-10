@@ -3,7 +3,6 @@ import type { IsoDate } from "@/types/location-detail";
 export type BookingStep =
   | "team"
   | "tee-time"
-  | "review"
   | "players"
   | "payment"
   | "confirmation";
@@ -12,11 +11,10 @@ export type BookingStep =
 export const PROGRESS_STEPS = [
   { step: "team", label: "Registration" },
   { step: "tee-time", label: "Start time" },
-  { step: "review", label: "Review" },
   { step: "players", label: "Players" },
 ] as const satisfies readonly { step: BookingStep; label: string }[];
 
-/** Layout states the review page links to. */
+/** Layout states the layout index (/book/review) links to. */
 export type BookingPreviewState =
   | "default"
   | "loading"

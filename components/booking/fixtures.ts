@@ -148,7 +148,7 @@ export const SAMPLE_SOLD_OUT: readonly SoldOutRule[] = [
 
 export const HOLD_SECONDS = 10 * 60;
 
-/** Pre-filled selection for screens opened directly from the review page. */
+/** Pre-filled selection for screens opened directly from the layout index. */
 export function sampleSelection(days: readonly BookingDay[]): BookingSelection {
   const day = days[0];
   const slot = day?.slots.find(
