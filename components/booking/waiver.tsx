@@ -8,10 +8,13 @@ import type { LegalPageContent } from "@/types/legal";
 
 import { Checkbox, Field, PhoneField } from "./player-fields";
 import { CARD_TITLE, FIELD_BOX, LABEL, SMALL } from "./styles";
+import type { BookingCity } from "./types";
 
 export interface WaiverProps {
   /** Text shown in the box. For now the Terms & Conditions, until the waiver has its own text. */
   content: LegalPageContent;
+  /** The event the waiver covers, named in its opening line. */
+  city: BookingCity;
   players: number;
   signature: string;
   onSignatureChange: (signature: string) => void;
@@ -62,6 +65,7 @@ const todayLabel = () =>
  */
 export function Waiver({
   content,
+  city,
   players,
   signature,
   onSignatureChange,
@@ -111,6 +115,7 @@ export function Waiver({
               !expanded && "max-h-64 min-[1280px]:max-h-[26rem]",
             )}
           >
+            <OpeningLine city={city} signer={signature.trim()} date={today} />
             {content.body?.length ? (
               <div className={TEXT_BODY}>
                 <PortableText value={[...content.body]} components={bodyComponents} />
@@ -209,5 +214,35 @@ export function Waiver({
         </Checkbox>
       </fieldset>
     </section>
+  );
+}
+
+/**
+ * Names the date, the signer and the event at the top of the waiver, the way a signed paper
+ * waiver opens. The name follows the signature field as it's typed.
+ */
+function OpeningLine({ city, signer, date }: { city: BookingCity; signer: string; date: string }) {
+  const filled = "font-medium text-white";
+  const dates = city.sampleDates ? undefined : city.datesLabel;
+
+  return (
+    <p className={cn(SMALL, "text-white/80")}>
+      This Waiver and Release of Liability is made on{" "}
+      <strong className={filled}>{date || "the date signed below"}</strong> between{" "}
+      <strong className={filled}>{signer || "the undersigned participant"}</strong> and
+      SwingRush, for <strong className={filled}>SwingRush {city.city}</strong>
+      {city.venueName ? (
+        <>
+          {" "}
+          at <strong className={filled}>{city.venueName}</strong>
+        </>
+      ) : null}
+      {dates ? (
+        <>
+          , <strong className={filled}>{dates}</strong>
+        </>
+      ) : null}
+      .
+    </p>
   );
 }

@@ -295,6 +295,7 @@ export function BookingFlow({ city, days: sampleDays, waiverText }: BookingFlowP
                 players={players}
                 holdSeconds={holdSeconds}
                 waiverText={waiverText}
+                city={city}
                 signature={signature}
                 onSignatureChange={setSignature}
                 waiverAccepted={waiverAccepted}

@@ -4,13 +4,15 @@ import type { LegalPageContent } from "@/types/legal";
 import { HoldTimer } from "./hold-timer";
 import { Checkbox, Field, PhoneField } from "./player-fields";
 import { CARD_TITLE, LABEL, SMALL, STACK_GAP, STEP_TITLE } from "./styles";
+import type { BookingCity } from "./types";
 import { Waiver } from "./waiver";
 
 export interface StepPlayersProps {
   players: number;
   holdSeconds: number;
-  /** Text of the waiver the buyer signs. */
+  /** Text of the waiver the buyer signs, and the event it covers. */
   waiverText: LegalPageContent;
+  city: BookingCity;
   signature: string;
   onSignatureChange: (signature: string) => void;
   waiverAccepted: boolean;
@@ -25,6 +27,7 @@ export function StepPlayers({
   players,
   holdSeconds,
   waiverText,
+  city,
   signature,
   onSignatureChange,
   waiverAccepted,
@@ -84,6 +87,7 @@ export function StepPlayers({
 
         <Waiver
           content={waiverText}
+          city={city}
           players={players}
           signature={signature}
           onSignatureChange={onSignatureChange}
