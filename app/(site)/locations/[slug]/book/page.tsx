@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { BookingFlow } from "@/components/booking/booking-flow";
 import { getBookingCity } from "@/components/booking/booking-city";
 import { SiteMain } from "@/components/layout/site-main";
+import { getTermsOfUse } from "@/lib/cms/legal";
 import { assertBookingPreview } from "@/lib/booking/preview-only";
 
 interface BookPageProps {
@@ -19,14 +20,18 @@ export const metadata: Metadata = {
 export default async function BookPage({ params }: BookPageProps) {
   assertBookingPreview();
   const { slug } = await params;
-  const { city, days } = await getBookingCity(slug);
+  // The waiver shows the Terms & Conditions until it has its own text in the CMS.
+  const [{ city, days }, terms] = await Promise.all([
+    getBookingCity(slug),
+    getTermsOfUse({ clean: true }),
+  ]);
 
   // overflow-x-clip instead of SiteMain's overflow-x-hidden: hidden makes <main> a scroll
   // container, which stops the booking summary from sticking on desktop.
   return (
     <SiteMain variant="solidNav" className="overflow-x-clip text-white">
       <Suspense>
-        <BookingFlow city={city} days={days} />
+        <BookingFlow city={city} days={days} waiverText={terms.content} />
       </Suspense>
     </SiteMain>
   );

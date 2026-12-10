@@ -6,6 +6,7 @@ import { useCallback, useEffect, useState } from "react";
 import { buttonVariants } from "@/components/ui/button";
 import { scrollToY } from "@/lib/smooth-scroll";
 import { cn } from "@/lib/utils";
+import type { LegalPageContent } from "@/types/legal";
 
 import { BookingHeader } from "./booking-header";
 import { BookingSummary } from "./booking-summary";
@@ -80,9 +81,11 @@ function parseState(value: string | null): BookingPreviewState {
 export interface BookingFlowProps {
   city: BookingCity;
   days: readonly BookingDay[];
+  /** Text of the waiver signed on the Players step. */
+  waiverText: LegalPageContent;
 }
 
-export function BookingFlow({ city, days: sampleDays }: BookingFlowProps) {
+export function BookingFlow({ city, days: sampleDays, waiverText }: BookingFlowProps) {
   const params = useSearchParams();
   const step = parseStep(params.get("step"));
   const state = parseState(params.get("state"));
@@ -107,7 +110,8 @@ export function BookingFlow({ city, days: sampleDays }: BookingFlowProps) {
     if (step === "tee-time") return { ...sampleSelection(sampleDays), slotId: undefined };
     return sampleSelection(sampleDays);
   });
-  const [termsAccepted, setTermsAccepted] = useState(false);
+  const [signature, setSignature] = useState("");
+  const [waiverAccepted, setWaiverAccepted] = useState(false);
 
   const goTo = useCallback((next: BookingStep) => {
     const url = new URL(window.location.href);
@@ -168,7 +172,7 @@ export function BookingFlow({ city, days: sampleDays }: BookingFlowProps) {
       : step === "tee-time"
         ? Boolean(selection.slotId)
         : step === "players"
-          ? termsAccepted
+          ? Boolean(signature.trim()) && waiverAccepted
           : true;
 
   // Says what's still missing, so a disabled Continue never leaves the visitor guessing.
@@ -185,7 +189,9 @@ export function BookingFlow({ city, days: sampleDays }: BookingFlowProps) {
       : step === "tee-time"
         ? "Pick a start time"
         : step === "players"
-          ? "Accept the terms"
+          ? !signature.trim()
+            ? "Sign the waiver"
+            : "Agree to the waiver"
           : undefined;
 
   const progressIndex = PROGRESS_STEPS.findIndex((item) => item.step === step);
@@ -288,8 +294,11 @@ export function BookingFlow({ city, days: sampleDays }: BookingFlowProps) {
               <StepPlayers
                 players={players}
                 holdSeconds={holdSeconds}
-                termsAccepted={termsAccepted}
-                onTermsChange={setTermsAccepted}
+                waiverText={waiverText}
+                signature={signature}
+                onSignatureChange={setSignature}
+                waiverAccepted={waiverAccepted}
+                onWaiverAcceptedChange={setWaiverAccepted}
                 error={state === "error"}
                 invalid={state === "invalid"}
               />

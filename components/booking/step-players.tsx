@@ -1,16 +1,20 @@
-import Link from "next/link";
-
 import { cn } from "@/lib/utils";
+import type { LegalPageContent } from "@/types/legal";
 
 import { HoldTimer } from "./hold-timer";
-import { Field, PhoneField } from "./player-fields";
+import { Checkbox, Field, PhoneField } from "./player-fields";
 import { CARD_TITLE, LABEL, SMALL, STACK_GAP, STEP_TITLE } from "./styles";
+import { Waiver } from "./waiver";
 
 export interface StepPlayersProps {
   players: number;
   holdSeconds: number;
-  termsAccepted: boolean;
-  onTermsChange: (accepted: boolean) => void;
+  /** Text of the waiver the buyer signs. */
+  waiverText: LegalPageContent;
+  signature: string;
+  onSignatureChange: (signature: string) => void;
+  waiverAccepted: boolean;
+  onWaiverAcceptedChange: (accepted: boolean) => void;
   /** Shows the generic error banner above the form. */
   error?: boolean;
   /** Shows field errors on player 1, as after a submit with gaps. */
@@ -20,8 +24,11 @@ export interface StepPlayersProps {
 export function StepPlayers({
   players,
   holdSeconds,
-  termsAccepted,
-  onTermsChange,
+  waiverText,
+  signature,
+  onSignatureChange,
+  waiverAccepted,
+  onWaiverAcceptedChange,
   error = false,
   invalid = false,
 }: StepPlayersProps) {
@@ -73,23 +80,16 @@ export function StepPlayers({
             Text me event-day updates and offers. Message and data rates may apply. Reply STOP to
             opt out. Optional.
           </Checkbox>
-          <Checkbox
-            name="terms"
-            checked={termsAccepted}
-            onChange={onTermsChange}
-            required
-          >
-            I agree to the{" "}
-            <Link href="/terms" className="underline underline-offset-4">
-              Terms &amp; Conditions
-            </Link>{" "}
-            and{" "}
-            <Link href="/privacy-policy" className="underline underline-offset-4">
-              Privacy Policy
-            </Link>
-            .
-          </Checkbox>
         </fieldset>
+
+        <Waiver
+          content={waiverText}
+          players={players}
+          signature={signature}
+          onSignatureChange={onSignatureChange}
+          accepted={waiverAccepted}
+          onAcceptedChange={onWaiverAcceptedChange}
+        />
       </form>
     </div>
   );
@@ -151,33 +151,5 @@ function PlayerFieldset({
         ) : null}
       </div>
     </fieldset>
-  );
-}
-
-function Checkbox({
-  name,
-  children,
-  checked,
-  onChange,
-  required = false,
-}: {
-  name: string;
-  children: React.ReactNode;
-  checked?: boolean;
-  onChange?: (checked: boolean) => void;
-  required?: boolean;
-}) {
-  return (
-    <label className={cn(SMALL, "flex cursor-pointer items-start gap-3 text-white")}>
-      <input
-        type="checkbox"
-        name={name}
-        required={required}
-        checked={checked}
-        onChange={onChange ? (event) => onChange(event.target.checked) : undefined}
-        className="mt-[0.2em] size-5 shrink-0 accent-brand outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-4 focus-visible:outline-white"
-      />
-      <span>{children}</span>
-    </label>
   );
 }

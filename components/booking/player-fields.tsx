@@ -57,6 +57,9 @@ export interface FieldProps {
   /** Preview of the error state; real validation arrives with the booking logic. */
   error?: string;
   defaultValue?: string;
+  /** Controlled value, for a field the flow reads (the waiver signature). */
+  value?: string;
+  onValueChange?: (value: string) => void;
   className?: string;
 }
 
@@ -68,6 +71,8 @@ export function Field({
   hint,
   error,
   defaultValue,
+  value,
+  onValueChange,
   className,
 }: FieldProps) {
   return (
@@ -81,7 +86,13 @@ export function Field({
           autoComplete={autoComplete}
           autoCapitalize={type === "email" ? "none" : undefined}
           spellCheck={false}
-          defaultValue={defaultValue}
+          {...(onValueChange
+            ? {
+                value: value ?? "",
+                onChange: (event: React.ChangeEvent<HTMLInputElement>) =>
+                  onValueChange(event.target.value),
+              }
+            : { defaultValue })}
           aria-invalid={error ? true : undefined}
           aria-describedby={describedBy}
           className={cn(FIELD_BOX, type === "email" && "normal-case")}
@@ -178,5 +189,33 @@ export function PhoneField({
         </div>
       )}
     </FieldShell>
+  );
+}
+
+export function Checkbox({
+  name,
+  children,
+  checked,
+  onChange,
+  required = false,
+}: {
+  name: string;
+  children: React.ReactNode;
+  checked?: boolean;
+  onChange?: (checked: boolean) => void;
+  required?: boolean;
+}) {
+  return (
+    <label className={cn(SMALL, "flex cursor-pointer items-start gap-3 text-white")}>
+      <input
+        type="checkbox"
+        name={name}
+        required={required}
+        checked={checked}
+        onChange={onChange ? (event) => onChange(event.target.checked) : undefined}
+        className="mt-[0.2em] size-5 shrink-0 accent-brand outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-4 focus-visible:outline-white"
+      />
+      <span>{children}</span>
+    </label>
   );
 }
