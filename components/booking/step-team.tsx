@@ -24,7 +24,6 @@ export interface StepTeamProps {
   onFormatChange: (format: TeamFormat) => void;
   onDivisionChange: (division: Division) => void;
   onCategoryChange: (category: TeamCategory) => void;
-  onEliteConfirmChange: (confirmed: boolean) => void;
 }
 
 /**
@@ -38,7 +37,6 @@ export function StepTeam({
   onFormatChange,
   onDivisionChange,
   onCategoryChange,
-  onEliteConfirmChange,
 }: StepTeamProps) {
   const { format, division } = selection;
   // Groups already open when the step mounts (coming back from a later step) show at once;
@@ -166,17 +164,6 @@ export function StepTeam({
               );
             })}
           </div>
-          {division === "elite" ? (
-            <label className={cn(SMALL, "mt-5 flex cursor-pointer items-start gap-3 text-white")}>
-              <input
-                type="checkbox"
-                checked={selection.eliteConfirmed}
-                onChange={(event) => onEliteConfirmChange(event.target.checked)}
-                className="mt-[0.2em] size-5 shrink-0 accent-brand outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-4 focus-visible:outline-white"
-              />
-              <span>Every player on this team has a handicap index under 10.</span>
-            </label>
-          ) : null}
         </RevealGroup>
       ) : null}
 

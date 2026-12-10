@@ -180,7 +180,7 @@ export function reconcileTeam(
   rules: readonly SoldOutRule[],
 ): BookingSelection {
   const { format } = selection;
-  if (!format) return { ...selection, division: undefined, category: undefined, eliteConfirmed: false };
+  if (!format) return { ...selection, division: undefined, category: undefined };
   const division =
     selection.division && !isDivisionSoldOut(rules, format, selection.division)
       ? selection.division
@@ -192,12 +192,7 @@ export function reconcileTeam(
     !isCategorySoldOut(rules, format, division, selection.category)
       ? selection.category
       : undefined;
-  return {
-    ...selection,
-    division,
-    category,
-    eliteConfirmed: division === "elite" ? selection.eliteConfirmed : false,
-  };
+  return { ...selection, division, category };
 }
 
 export function selectionLabels(selection: BookingSelection) {

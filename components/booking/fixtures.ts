@@ -160,10 +160,9 @@ export function sampleSelection(days: readonly BookingDay[]): BookingSelection {
     division: "open",
     format: "doubles",
     category: "mixed",
-    eliteConfirmed: false,
   };
 }
 
-export const EMPTY_SELECTION: BookingSelection = { eliteConfirmed: false };
+export const EMPTY_SELECTION: BookingSelection = {};
 
 export const SAMPLE_ORDER_NUMBER = "SR-24817";

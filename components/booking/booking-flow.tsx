@@ -163,12 +163,7 @@ export function BookingFlow({ city, days: sampleDays, waiverText }: BookingFlowP
 
   const canContinue =
     step === "team"
-      ? Boolean(
-          selection.format &&
-            selection.division &&
-            selection.category &&
-            (selection.division !== "elite" || selection.eliteConfirmed),
-        )
+      ? Boolean(selection.format && selection.division && selection.category)
       : step === "tee-time"
         ? Boolean(selection.slotId)
         : step === "players"
@@ -183,9 +178,7 @@ export function BookingFlow({ city, days: sampleDays, waiverText }: BookingFlowP
         ? "Choose your team"
         : !selection.division
           ? "Choose a category"
-          : !selection.category
-            ? "Choose a gender"
-            : "Confirm the Elite handicap"
+          : "Choose a gender"
       : step === "tee-time"
         ? "Pick a start time"
         : step === "players"
@@ -268,9 +261,8 @@ export function BookingFlow({ city, days: sampleDays, waiverText }: BookingFlowP
                 selection={selection}
                 soldOut={soldOut}
                 onFormatChange={(format) => updateTeam({ format })}
-                onDivisionChange={(division) => updateTeam({ division, eliteConfirmed: false })}
+                onDivisionChange={(division) => updateTeam({ division })}
                 onCategoryChange={(category) => update({ category })}
-                onEliteConfirmChange={(eliteConfirmed) => update({ eliteConfirmed })}
               />
             ) : null}
             {step === "review" ? (

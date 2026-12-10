@@ -65,7 +65,6 @@ export interface BookingSelection {
   division?: Division;
   format?: TeamFormat;
   category?: TeamCategory;
-  eliteConfirmed: boolean;
 }
 
 export interface BookingCity {
