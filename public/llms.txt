@@ -1,4 +1,4 @@
-# SwingRush
+# Swingrush
 
 > The world’s first arena golf gauntlet: ten skills challenges, hundreds of golfers, one finish line.
 
@@ -14,7 +14,7 @@ Canonical site: https://www.swingrushgolf.com
 
 ## About
 
-SwingRush is a timed arena golf experience. Players complete ten skills challenges solo or on a team and race to the finish line — no traditional scorecard.
+Swingrush is a timed arena golf experience. Players complete ten skills challenges solo or on a team and race to the finish line — no traditional scorecard.
 
 ## Contact & policies
 

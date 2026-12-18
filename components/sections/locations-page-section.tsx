@@ -59,7 +59,7 @@ export interface LocationListProps {
 
 export function LocationList({ locations }: LocationListProps) {
   return (
-    <ul aria-label="SwingRush locations" className="flex flex-col">
+    <ul aria-label="Swingrush locations" className="flex flex-col">
       {locations.map((location) => (
         <li
           key={location.id}

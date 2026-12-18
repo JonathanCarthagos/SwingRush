@@ -47,7 +47,7 @@ export async function POST(request: Request) {
       replyTo: email,
       subject: `New RSVP from ${name}${citySlug ? ` (${citySlug})` : ""}`,
       html: `
-        <h1>New SwingRush RSVP</h1>
+        <h1>New Swingrush RSVP</h1>
         <p><strong>Name:</strong> ${name}</p>
         <p><strong>Email:</strong> ${email}</p>
         ${citySlug ? `<p><strong>City:</strong> ${citySlug}</p>` : ""}

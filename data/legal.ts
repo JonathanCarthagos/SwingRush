@@ -26,8 +26,8 @@ export const PRIVACY_POLICY_CONTENT = {
   sections: placeholderSections(),
   body: null,
   seo: {
-    title: "Privacy Policy | SwingRush",
-    description: "How SwingRush collects, uses and protects your information.",
+    title: "Privacy Policy | Swingrush",
+    description: "How Swingrush collects, uses and protects your information.",
   },
 } as const satisfies LegalPageContent & { seo: SeoContent };
 
@@ -37,8 +37,8 @@ export const TERMS_CONTENT = {
   sections: placeholderSections(),
   body: null,
   seo: {
-    title: "Terms of Use | SwingRush",
+    title: "Terms of Use | Swingrush",
     description:
-      "The terms that apply when you use the SwingRush website and events.",
+      "The terms that apply when you use the Swingrush website and events.",
   },
 } as const satisfies LegalPageContent & { seo: SeoContent };

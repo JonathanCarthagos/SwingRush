@@ -32,7 +32,7 @@ export async function generateMetadata({
   const canonical = `/locations/${slug}`;
 
   return buildPageMetadata({
-    title: seo.title.includes("SwingRush") ? seo.title : `${seo.title} | SwingRush`,
+    title: /swingrush/i.test(seo.title) ? seo.title : `${seo.title} | Swingrush`,
     description: seo.description,
     canonical,
     twitter: true,

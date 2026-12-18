@@ -310,7 +310,7 @@ function resolveHero(raw: RawLocationDetail, city: string): LocationHeroMedia {
     ariaLabel:
       text(own?.ariaLabel) ??
       text(source?.ariaLabel) ??
-      `SwingRush ${city} arena preview`,
+      `Swingrush ${city} arena preview`,
     webmSrc,
     mp4Src,
     posterSrc,
@@ -351,7 +351,7 @@ function adaptWaitlist(
       title: text(raw.seo?.title) ?? summary.city,
       description:
         text(raw.seo?.description) ??
-        `Join the SwingRush ${summary.city} waitlist to hear first when tickets go on sale.`,
+        `Join the Swingrush ${summary.city} waitlist to hear first when tickets go on sale.`,
     },
     hero: resolveHero(raw, summary.city),
   };
@@ -377,7 +377,7 @@ function adaptDetail(
       title: text(raw.seo?.title) ?? summary.city,
       description:
         text(raw.seo?.description) ??
-        `SwingRush event details for ${summary.city}.`,
+        `Swingrush event details for ${summary.city}.`,
     },
     hero: resolveHero(raw, summary.city),
     primaryAction: {

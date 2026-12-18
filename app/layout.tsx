@@ -10,14 +10,14 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "SwingRush",
-    template: "%s | SwingRush",
+    default: "Swingrush",
+    template: "%s | Swingrush",
   },
   description:
-    "SwingRush is the world’s first arena golf gauntlet, blending one-of-a-kind skills challenges, team formats, and competitive social golf.",
-  applicationName: "SwingRush",
+    "Swingrush is the world’s first arena golf gauntlet, blending one-of-a-kind skills challenges, team formats, and competitive social golf.",
+  applicationName: "Swingrush",
   openGraph: {
-    siteName: "SwingRush",
+    siteName: "Swingrush",
     type: "website",
     locale: "en_US",
   },

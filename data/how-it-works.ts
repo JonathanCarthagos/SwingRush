@@ -2,8 +2,8 @@ import type { HowItWorksPageContent } from "@/types/how-it-works";
 
 export const HOW_IT_WORKS_PAGE_CONTENT = {
   seo: {
-    title: "How It Works | SwingRush",
-    description: "Learn how SwingRush events work from start to finish.",
+    title: "How It Works | Swingrush",
+    description: "Learn how Swingrush events work from start to finish.",
   },
   hero: {
     heading: "HOW IT WORKS",

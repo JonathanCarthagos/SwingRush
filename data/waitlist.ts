@@ -2,13 +2,13 @@ import type { SeoContent } from "@/types/seo";
 import type { WaitlistField, WaitlistPageContent } from "@/types/waitlist";
 
 export const WAITLIST_PAGE_SEO = {
-  title: "Join the Waitlist | SwingRush",
+  title: "Join the Waitlist | Swingrush",
   description:
-    "Join the SwingRush waitlist to be notified when we announce event dates and ticket sales.",
+    "Join the Swingrush waitlist to be notified when we announce event dates and ticket sales.",
 } as const satisfies SeoContent;
 
 export const WAITLIST_CONSENT_TEXT =
-  "I agree to receive marketing emails and SMS updates from SwingRush about event dates and ticket sales.";
+  "I agree to receive marketing emails and SMS updates from Swingrush about event dates and ticket sales.";
 
 export const WAITLIST_PAGE_CONTENT = {
   title: "Become a Swingrusher",

@@ -235,7 +235,7 @@ export function Nav({ solid = false }: NavProps) {
         <div className="relative z-10 flex h-nav-bar-inner-h items-center justify-between min-[768px]:h-[clamp(1.708375rem,calc(-0.791625rem+5.208203125vw),3.375rem)] min-[1280px]:h-[3.375rem]">
           <Link
             href="/"
-            aria-label="SwingRush home"
+            aria-label="Swingrush home"
             onClick={() => setIsOpen(false)}
           >
             <LogoLockup className="h-nav-logo-h w-auto min-[768px]:h-[clamp(1.6789375rem,calc(1.02889375rem+1.3542578125vw),2.1123rem)] min-[768px]:w-auto min-[1280px]:h-[2.1123rem] min-[1280px]:w-[16.25rem]" />

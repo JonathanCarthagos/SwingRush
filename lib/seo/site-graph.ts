@@ -8,7 +8,7 @@ export function siteStructuredDataGraph() {
       {
         "@type": "Organization",
         "@id": `${SITE_URL}/#organization`,
-        name: "SwingRush",
+        name: "Swingrush",
         url: SITE_URL,
         logo: `${SITE_URL}/opengraph-image.jpg`,
         description:
@@ -17,7 +17,7 @@ export function siteStructuredDataGraph() {
       {
         "@type": "WebSite",
         "@id": `${SITE_URL}/#website`,
-        name: "SwingRush",
+        name: "Swingrush",
         url: SITE_URL,
         publisher: { "@id": `${SITE_URL}/#organization` },
       },

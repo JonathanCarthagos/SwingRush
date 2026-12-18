@@ -148,8 +148,8 @@ export const CHALLENGE_PLACEHOLDER_IMAGE = PLACEHOLDER_IMAGE;
 
 export const CHALLENGES_PAGE_CONTENT = {
   seo: {
-    title: "Challenges | SwingRush",
-    description: "Take on ten one-of-a-kind SwingRush golf skills challenges.",
+    title: "Challenges | Swingrush",
+    description: "Take on ten one-of-a-kind Swingrush golf skills challenges.",
   },
   title: "SKILLS CHALLENGES",
   introduction:

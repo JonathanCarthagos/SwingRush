@@ -7,7 +7,7 @@ export function locationEventStructuredData(content: LocationDetailPageContent) 
   return {
     "@context": "https://schema.org",
     "@type": "Event",
-    name: `SwingRush ${content.city}`,
+    name: `Swingrush ${content.city}`,
     description: content.seo.description,
     ...(content.displayComingSoon
       ? {}
@@ -27,7 +27,7 @@ export function locationEventStructuredData(content: LocationDetailPageContent) 
     },
     organizer: {
       "@type": "Organization",
-      name: "SwingRush",
+      name: "Swingrush",
       url: SITE_URL,
     },
     url,

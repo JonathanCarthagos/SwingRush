@@ -1,5 +1,5 @@
 export const DEFAULT_HERO_MEDIA = {
-  ariaLabel: "SwingRush arena preview",
+  ariaLabel: "Swingrush arena preview",
   webmSrc: "/videos/hero-desktop.webm",
   mp4Src: "/videos/hero-desktop.mp4",
   posterSrc: "/images/hero-desktop-poster.jpg",

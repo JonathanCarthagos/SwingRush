@@ -33,14 +33,14 @@ export const NEW_YORK_LOCATION_DETAIL = {
   },
   displayComingSoon: false,
   introduction:
-    "This is it - the inaugural SwingRush. The first time anybody will see 10 one-of-a-kind skills challenges. The first time anybody will play the arena golf gauntlet. The first time a golf skills champion will be crowned.",
+    "This is it - the inaugural Swingrush. The first time anybody will see 10 one-of-a-kind skills challenges. The first time anybody will play the arena golf gauntlet. The first time a golf skills champion will be crowned.",
   seo: {
     title: "New York City",
     description:
-      "Join SwingRush at the Javits Center in New York City from February 18-21, 2027.",
+      "Join Swingrush at the Javits Center in New York City from February 18-21, 2027.",
   },
   hero: {
-    ariaLabel: "SwingRush New York arena preview",
+    ariaLabel: "Swingrush New York arena preview",
     webmSrc: "/videos/hero-desktop.webm",
     mp4Src: "/videos/hero-desktop.mp4",
     posterSrc: "/images/hero-desktop-poster.jpg",
@@ -141,9 +141,9 @@ export const NEW_YORK_LOCATION_DETAIL = {
     volunteer: {
       title: "Volunteer",
       description:
-        "Want to be part of the energy and experience the full SwingRush experience? Join our growing community of greenskeepers. Volunteer greenskeepers receive the following benefits:",
+        "Want to be part of the energy and experience the full Swingrush experience? Join our growing community of greenskeepers. Volunteer greenskeepers receive the following benefits:",
       benefits: [
-        "Complimentary SwingRush amateur singles entry after your shift.",
+        "Complimentary Swingrush amateur singles entry after your shift.",
         "Official Greenskeeper t-shirt",
       ],
       action: {

@@ -7,12 +7,12 @@ import type {
 import type { SeoContent } from "@/types/seo";
 
 export const LOCATIONS_PAGE_SEO = {
-  title: "Locations | SwingRush",
-  description: "Explore SwingRush events across cities.",
+  title: "Locations | Swingrush",
+  description: "Explore Swingrush events across cities.",
 } as const satisfies SeoContent;
 
 export const DEFAULT_LOCATION_INTRODUCTION =
-  "This is it - the inaugural SwingRush. The first time anybody will see 10 one-of-a-kind skills challenges. The first time anybody will play the arena golf gauntlet. The first time a golf skills champion will be crowned.";
+  "This is it - the inaugural Swingrush. The first time anybody will see 10 one-of-a-kind skills challenges. The first time anybody will play the arena golf gauntlet. The first time a golf skills champion will be crowned.";
 
 const APRIL_DATES = {
   startDate: "2027-04-08",
@@ -43,7 +43,7 @@ export const LOCATIONS_PAGE_CONTENT = {
   title: "Locations",
   introduction:
     "Sign up to compete in the elite division and be crowned the most skilled golfer in your city. Or sign up in the open division to see if you have what it takes to cross the finish line in under 60 minutes so you can call yourself a Swingrusher. Not sure where to start? Create a team and bring some friends.",
-  emptyState: "New SwingRush locations are coming soon.",
+  emptyState: "New Swingrush locations are coming soon.",
   locations: [
     createLocation(
       "Boston",
