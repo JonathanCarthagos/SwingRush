@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 
 import { SMALL, STEP_TITLE } from "./styles";
 
-/** Modal shown when the held tee time runs out before payment. */
+/** Modal shown when the held start time runs out before payment. */
 export function HoldExpiredDialog({ onRestart }: { onRestart: () => void }) {
   const ref = useRef<HTMLDialogElement>(null);
 
@@ -27,8 +27,8 @@ export function HoldExpiredDialog({ onRestart }: { onRestart: () => void }) {
       <h2 id="hold-expired-title" className={STEP_TITLE}>
         Time ran out
       </h2>
-      <p className={cn(SMALL, "mt-4 text-white/80")}>
-        We held your tee time for 10 minutes and it&rsquo;s been released. Your choices are saved,
+      <p className={cn(SMALL, "mt-4 text-white")}>
+        We held your start time for 10 minutes and it&rsquo;s been released. Your choices are saved,
         so you can check if it&rsquo;s still open.
       </p>
       <button
@@ -36,7 +36,7 @@ export function HoldExpiredDialog({ onRestart }: { onRestart: () => void }) {
         onClick={onRestart}
         className={cn(buttonVariants({ variant: "solid" }), "mt-6 h-12 w-full")}
       >
-        Check tee times again
+        Check start times again
       </button>
     </dialog>
   );

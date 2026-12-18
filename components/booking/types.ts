@@ -1,17 +1,15 @@
 import type { IsoDate } from "@/types/location-detail";
 
-export type BookingStep =
-  | "team"
-  | "tee-time"
-  | "players"
-  | "payment"
-  | "confirmation";
+export type BookingStep = "tee-time" | "players" | "payment" | "confirmation";
 
-/** Steps shown in the progress bar. Payment and confirmation sit outside it. */
-export const PROGRESS_STEPS = [
-  { step: "team", label: "Registration" },
+/**
+ * Steps of the flow, in order. Every registration is individual, so the flow opens on the start
+ * time and only asks for the buyer's details. The labels name the step in its "Back to" link.
+ */
+export const FLOW_STEPS = [
   { step: "tee-time", label: "Start time" },
-  { step: "players", label: "Players" },
+  { step: "players", label: "Your registration" },
+  { step: "payment", label: "Confirm details" },
 ] as const satisfies readonly { step: BookingStep; label: string }[];
 
 /** Layout states the layout index (/book/review) links to. */
@@ -19,7 +17,6 @@ export type BookingPreviewState =
   | "default"
   | "loading"
   | "slot-sold-out"
-  | "registration-sold-out"
   | "hold-expiring"
   | "hold-expired"
   | "error"
@@ -43,26 +40,14 @@ export interface BookingDay {
   slots: readonly TeeTimeSlot[];
 }
 
-export type Division = "open" | "elite";
-export type TeamFormat = "singles" | "doubles" | "foursome";
-export type TeamCategory = "mens" | "womens" | "mixed";
-
-/**
- * A registration that can't be bought. Leaving out the division or the gender covers every
- * value of it, so `{ format: "foursome" }` closes all foursomes.
- */
-export interface SoldOutRule {
-  format: TeamFormat;
-  division?: Division;
-  category?: TeamCategory;
-}
+export type Category = "recreational" | "competitive";
 
 export interface BookingSelection {
   date?: IsoDate;
   slotId?: string;
-  division?: Division;
-  format?: TeamFormat;
-  category?: TeamCategory;
+  category?: Category;
+  /** Registrations bought together. Each one is a single golfer. */
+  quantity: number;
 }
 
 export interface BookingCity {
@@ -74,7 +59,7 @@ export interface BookingCity {
   sampleDates: boolean;
   /** IANA time zone of the arena, e.g. "America/New_York". Start times are local to it. */
   timeZone?: string;
-  /** Arena still for the booking header and the confirmation. */
+  /** Arena still for the confirmation. */
   photoSrc: string;
   photoAlt: string;
 }

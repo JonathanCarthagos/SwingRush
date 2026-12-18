@@ -34,15 +34,32 @@ export const STACK_GAP =
 
 /** Selectable tile or card: thin white frame, brand fill when chosen. */
 export const CHOICE_FRAME =
-  "border border-white/35 bg-transparent text-white [transition:background-color_220ms_cubic-bezier(0.23,1,0.32,1),border-color_220ms_cubic-bezier(0.23,1,0.32,1),color_220ms_cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none [@media(hover:hover)]:hover:border-white peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-white peer-checked:border-brand peer-checked:bg-brand peer-disabled:cursor-not-allowed peer-disabled:border-white/15 peer-disabled:text-white/35 [@media(hover:hover)]:peer-disabled:hover:border-white/15";
+  "border border-white/35 bg-transparent text-white [transition:background-color_220ms_cubic-bezier(0.23,1,0.32,1),border-color_220ms_cubic-bezier(0.23,1,0.32,1),color_220ms_cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none [@media(hover:hover)]:hover:border-white peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-white peer-checked:border-brand peer-checked:bg-brand peer-disabled:cursor-not-allowed peer-disabled:border-white/15 [@media(hover:hover)]:peer-disabled:hover:border-white/15";
 
 /**
- * White field like the waitlist, compact for long forms. The display face is slanted, so
- * letters like A, H and y reach about 0.06em left of where the text starts, and browsers clip
- * an input's text at that edge. The 0.12em indent keeps the first letter whole.
+ * Day and time-of-day tiles: the same thin frame, red with white text once chosen, like the
+ * start times.
+ */
+export const TILE_FRAME =
+  "border border-white/35 [transition:background-color_220ms_cubic-bezier(0.23,1,0.32,1),border-color_220ms_cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none [@media(hover:hover)]:hover:border-white peer-checked:border-brand peer-checked:bg-brand peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-white";
+
+/**
+ * White field like the waitlist, compact for long forms. Its name sits inside the box and moves
+ * to the top-left corner once the field is focused or filled, so the text starts lower. The
+ * display face is slanted, so letters like A, H and y reach about 0.06em left of where the text
+ * starts, and browsers clip an input's text at that edge. The 0.12em indent keeps the first
+ * letter whole.
  */
 export const FIELD_BOX =
-  "block h-[3.25rem] w-full rounded-none border-0 bg-white px-3 indent-[0.12em] font-display text-[1.375rem] uppercase leading-[1.6] text-black caret-brand outline-none placeholder:text-black/35 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-4 focus-visible:outline-white min-[768px]:h-[clamp(3.25rem,calc(1.375rem+3.90625vw),4.5rem)] min-[768px]:px-[clamp(0.75rem,calc(0.375rem+0.78125vw),1rem)] min-[768px]:text-[clamp(1.375rem,calc(0.53125rem+1.7578vw),1.9375rem)] min-[1280px]:h-[4.5rem] min-[1280px]:px-4 min-[1280px]:text-[1.9375rem] [color-scheme:light] autofill:shadow-[inset_0_0_0_100rem_#fff] aria-invalid:shadow-[inset_0_-0.375rem_0_#f92524]";
+  "peer block h-[3.5rem] w-full rounded-none border-0 bg-white px-3 pt-[0.72em] pb-0 indent-[0.12em] font-display text-[1.375rem] uppercase leading-[1.5] text-black caret-brand outline-none placeholder:text-transparent focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-4 focus-visible:outline-white min-[768px]:h-[clamp(3.5rem,calc(1.375rem+3.90625vw),4.5rem)] min-[768px]:px-[clamp(0.75rem,calc(0.375rem+0.78125vw),1rem)] min-[768px]:text-[clamp(1.375rem,calc(0.53125rem+1.7578vw),1.9375rem)] min-[1280px]:h-[4.5rem] min-[1280px]:px-4 min-[1280px]:text-[1.9375rem] [color-scheme:light] autofill:shadow-[inset_0_0_0_100rem_#fff] aria-invalid:shadow-[inset_0_-0.375rem_0_#f92524]";
+
+/** Left edge of the text inside a field, for the name and the +1 drawn over it. */
+export const FIELD_INSET =
+  "left-3 min-[768px]:left-[clamp(0.75rem,calc(0.375rem+0.78125vw),1rem)] min-[1280px]:left-4";
+
+/** The field's name at full size, while it is empty and not focused. */
+export const FIELD_PLACEHOLDER =
+  "font-display text-[1.375rem] uppercase min-[768px]:text-[clamp(1.375rem,calc(0.53125rem+1.7578vw),1.9375rem)] min-[1280px]:text-[1.9375rem]";
 
 /** Field error line, same red as the waitlist errors. */
 export const FIELD_ERROR =

@@ -12,7 +12,7 @@ interface BookPageProps {
 }
 
 export const metadata: Metadata = {
-  title: "Book a tee time",
+  title: "Register",
   robots: { index: false, follow: false },
 };
 

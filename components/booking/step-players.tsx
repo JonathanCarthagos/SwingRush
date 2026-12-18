@@ -3,12 +3,13 @@ import type { LegalPageContent } from "@/types/legal";
 
 import { HoldTimer } from "./hold-timer";
 import { Checkbox, Field, PhoneField } from "./player-fields";
-import { CARD_TITLE, LABEL, SMALL, STACK_GAP, STEP_TITLE } from "./styles";
+import { SMALL, STACK_GAP, STEP_TITLE } from "./styles";
 import type { BookingCity } from "./types";
 import { Waiver } from "./waiver";
 
 export interface StepPlayersProps {
-  players: number;
+  /** Registrations in the order. Only the buyer fills in details here. */
+  quantity: number;
   holdSeconds: number;
   /** Text of the waiver the buyer signs, and the event it covers. */
   waiverText: LegalPageContent;
@@ -19,12 +20,16 @@ export interface StepPlayersProps {
   onWaiverAcceptedChange: (accepted: boolean) => void;
   /** Shows the generic error banner above the form. */
   error?: boolean;
-  /** Shows field errors on player 1, as after a submit with gaps. */
+  /** Shows field errors, as after a submit with gaps. */
   invalid?: boolean;
 }
 
+/**
+ * The buyer's details, their consent and the waiver. The rest of a group adds their own details
+ * after the purchase, so nobody needs their friends' contacts at checkout.
+ */
 export function StepPlayers({
-  players,
+  quantity,
   holdSeconds,
   waiverText,
   city,
@@ -38,9 +43,11 @@ export function StepPlayers({
   return (
     <div className={cn("flex flex-col", STACK_GAP)}>
       <div className="flex flex-col gap-3">
-        <h2 className={STEP_TITLE}>Player Details</h2>
-        <p className={cn(SMALL, "max-w-[40rem] text-white/75")}>
-          Each player gets their own ticket by email. You&rsquo;re player 1.
+        <h2 className={STEP_TITLE}>Your Registration</h2>
+        <p className={cn(SMALL, "max-w-[40rem] text-white")}>
+          {quantity > 1
+            ? "Enter your details. After you pay, we’ll email you a link to share with your group so everyone can add their own."
+            : "Enter your details. Your ticket goes to this email."}
         </p>
       </div>
 
@@ -58,37 +65,60 @@ export function StepPlayers({
       {invalid ? (
         <div role="alert" className="border border-brand bg-brand/15 p-4 min-[1280px]:p-5">
           <p className={cn(SMALL, "text-white")}>
-            <strong className="font-medium">Check 3 fields for player 1.</strong>{" "}
-            Each one says what&rsquo;s missing.
+            <strong className="font-medium">Check 3 fields.</strong> Each one says what&rsquo;s
+            missing.
           </p>
         </div>
       ) : null}
 
       <form className={cn("flex flex-col", STACK_GAP)} onSubmit={(event) => event.preventDefault()}>
-        {Array.from({ length: players }, (_, index) => (
-          <PlayerFieldset
-            key={index}
-            number={index + 1}
-            buyer={index === 0}
-            invalid={invalid && index === 0}
-          />
-        ))}
+        <fieldset className="flex flex-col gap-4">
+          <legend className="sr-only">Your details</legend>
+          <div className="grid gap-4 min-[768px]:grid-cols-2">
+            <Field
+              id="buyer-first"
+              label="First name"
+              autoComplete="given-name"
+              error={invalid ? "Enter your first name" : undefined}
+            />
+            <Field
+              id="buyer-last"
+              label="Last name"
+              autoComplete="family-name"
+              defaultValue={invalid ? "Rivera" : undefined}
+            />
+            <Field
+              id="buyer-email"
+              label="Email"
+              type="email"
+              autoComplete="email"
+              defaultValue={invalid ? "jordan@gmail" : undefined}
+              error={invalid ? "Enter a full email, like name@example.com" : undefined}
+            />
+            <PhoneField
+              id="buyer-phone"
+              label="Phone number"
+              defaultValue={invalid ? "212555" : undefined}
+              showErrorInitially={invalid}
+            />
+          </div>
+        </fieldset>
 
         <fieldset className="flex flex-col gap-4">
-          <legend className={cn(LABEL, "mb-3 text-white/60")}>Stay in the loop</legend>
+          <legend className="sr-only">Updates</legend>
           <Checkbox name="marketingEmail">
-            Email me SwingRush news, results and future events. Optional.
+            Email me Swingrush news, results and future events.
           </Checkbox>
           <Checkbox name="marketingSms">
             Text me event-day updates and offers. Message and data rates may apply. Reply STOP to
-            opt out. Optional.
+            opt out.
           </Checkbox>
         </fieldset>
 
         <Waiver
           content={waiverText}
           city={city}
-          players={players}
+          quantity={quantity}
           signature={signature}
           onSignatureChange={onSignatureChange}
           accepted={waiverAccepted}
@@ -96,64 +126,5 @@ export function StepPlayers({
         />
       </form>
     </div>
-  );
-}
-
-function PlayerFieldset({
-  number,
-  buyer,
-  invalid = false,
-}: {
-  number: number;
-  buyer: boolean;
-  invalid?: boolean;
-}) {
-  const id = `player-${number}`;
-  return (
-    <fieldset className="flex flex-col gap-4 border-t border-white/35 pt-5 min-[1280px]:pt-7">
-      <legend className="contents">
-        <span className={cn(CARD_TITLE, "block")}>
-          Player {number}
-          {buyer ? <span className="text-brand"> · You</span> : null}
-        </span>
-      </legend>
-      {!buyer ? (
-        <p className={cn(SMALL, "-mt-1 text-white/60")}>
-          We&rsquo;ll send their ticket to this email.
-        </p>
-      ) : null}
-      <div className="grid gap-4 min-[768px]:grid-cols-2">
-        <Field
-          id={`${id}-first`}
-          label="First name"
-          autoComplete={buyer ? "given-name" : "off"}
-          error={invalid ? "Enter a first name" : undefined}
-        />
-        <Field
-          id={`${id}-last`}
-          label="Last name"
-          autoComplete={buyer ? "family-name" : "off"}
-          defaultValue={invalid ? "Rivera" : undefined}
-        />
-        <Field
-          id={`${id}-email`}
-          label="Email"
-          type="email"
-          autoComplete={buyer ? "email" : "off"}
-          defaultValue={invalid ? "jordan@gmail" : undefined}
-          error={invalid ? "Enter a full email, like name@example.com" : undefined}
-          className={buyer ? undefined : "min-[768px]:col-span-2"}
-        />
-        {buyer ? (
-          <PhoneField
-            id={`${id}-phone`}
-            label="Phone number"
-            hint="A mobile number, so we can reach you on event day. We only text you if you opt in below."
-            defaultValue={invalid ? "212555" : undefined}
-            showErrorInitially={invalid}
-          />
-        ) : null}
-      </div>
-    </fieldset>
   );
 }

@@ -6,8 +6,8 @@ import { useId, useRef, useState, useSyncExternalStore } from "react";
 import { cn } from "@/lib/utils";
 import type { LegalPageContent } from "@/types/legal";
 
-import { Checkbox, Field, PhoneField } from "./player-fields";
-import { CARD_TITLE, FIELD_BOX, LABEL, SMALL } from "./styles";
+import { Checkbox, Field } from "./player-fields";
+import { CARD_TITLE, LABEL, SMALL } from "./styles";
 import type { BookingCity } from "./types";
 
 export interface WaiverProps {
@@ -15,7 +15,8 @@ export interface WaiverProps {
   content: LegalPageContent;
   /** The event the waiver covers, named in its opening line. */
   city: BookingCity;
-  players: number;
+  /** Registrations in the order; the buyer signs for themself only. */
+  quantity: number;
   signature: string;
   onSignatureChange: (signature: string) => void;
   accepted: boolean;
@@ -23,7 +24,7 @@ export interface WaiverProps {
 }
 
 const TEXT_HEADING = cn(LABEL, "text-white");
-const TEXT_BODY = cn(SMALL, "flex flex-col gap-3 text-white/80");
+const TEXT_BODY = cn(SMALL, "flex flex-col gap-3 text-white");
 
 const bodyComponents: PortableTextComponents = {
   block: {
@@ -59,14 +60,14 @@ const todayLabel = () =>
 
 /**
  * The waiver the buyer signs before paying: the text in a short scrolling box that can open in
- * full, an emergency contact, a typed signature with today's date, and an explicit agreement.
+ * full, a typed signature with today's date, and an explicit agreement.
  * Continue never waits for the box to be scrolled to the end: that only gets in the way of
  * screen readers and doesn't make anyone read.
  */
 export function Waiver({
   content,
   city,
-  players,
+  quantity,
   signature,
   onSignatureChange,
   accepted,
@@ -96,8 +97,8 @@ export function Waiver({
         <h3 id={`${id}-title`} className={CARD_TITLE}>
           Waiver and Release of Liability
         </h3>
-        <p className={cn(SMALL, "max-w-[40rem] text-white/75")}>
-          Read the waiver, add an emergency contact, then sign with your full name.
+        <p className={cn(SMALL, "max-w-[40rem] text-white")}>
+          Read the waiver, then sign with your full name.
         </p>
       </div>
 
@@ -156,15 +157,7 @@ export function Waiver({
       </div>
 
       <fieldset className="flex flex-col gap-4">
-        <legend className={cn(LABEL, "mb-3 text-white/60")}>Emergency contact</legend>
-        <div className="grid gap-4 min-[768px]:grid-cols-2">
-          <Field id="emergency-name" label="Full name" autoComplete="off" />
-          <PhoneField id="emergency-phone" label="Phone number" />
-        </div>
-      </fieldset>
-
-      <fieldset className="flex flex-col gap-4">
-        <legend className={cn(LABEL, "mb-3 text-white/60")}>Sign the waiver</legend>
+        <legend className={cn(LABEL, "mb-3 text-white")}>Sign the waiver</legend>
         <div className="grid gap-4 min-[768px]:grid-cols-[2fr_1fr]">
           <Field
             id="waiver-signature"
@@ -174,25 +167,12 @@ export function Waiver({
             value={signature}
             onValueChange={onSignatureChange}
           />
-          <div className="flex flex-col gap-2">
-            <label htmlFor={`${id}-date`} className={cn(LABEL, "text-white/75")}>
-              Date
-            </label>
-            <input
-              id={`${id}-date`}
-              readOnly
-              value={today}
-              aria-describedby={`${id}-date-hint`}
-              className={cn(FIELD_BOX, "border border-white/35 bg-transparent text-white")}
-            />
-            <p id={`${id}-date-hint`} className={cn(SMALL, "text-white/55")}>
-              Filled in for you.
-            </p>
-          </div>
+          <Field id={`${id}-date`} label="Date" autoComplete="off" readOnly value={today} />
         </div>
-        {players > 1 ? (
-          <p className={cn(SMALL, "text-white/75")}>
-            Only you sign here. Your teammates get the waiver by email to sign before the event.
+        {quantity > 1 ? (
+          <p className={cn(SMALL, "text-white")}>
+            Only you sign here. Everyone else in your group signs their own waiver when they add
+            their details.
           </p>
         ) : null}
         <Checkbox
@@ -226,11 +206,11 @@ function OpeningLine({ city, signer, date }: { city: BookingCity; signer: string
   const dates = city.sampleDates ? undefined : city.datesLabel;
 
   return (
-    <p className={cn(SMALL, "text-white/80")}>
+    <p className={cn(SMALL, "text-white")}>
       This Waiver and Release of Liability is made on{" "}
       <strong className={filled}>{date || "the date signed below"}</strong> between{" "}
       <strong className={filled}>{signer || "the undersigned participant"}</strong> and
-      SwingRush, for <strong className={filled}>SwingRush {city.city}</strong>
+      Swingrush, for <strong className={filled}>Swingrush {city.city}</strong>
       {city.venueName ? (
         <>
           {" "}

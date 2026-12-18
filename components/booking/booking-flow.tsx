@@ -10,41 +10,30 @@ import type { LegalPageContent } from "@/types/legal";
 
 import { BookingHeader } from "./booking-header";
 import { BookingSummary } from "./booking-summary";
-import { EMPTY_SELECTION, HOLD_SECONDS, SAMPLE_SOLD_OUT, sampleSelection } from "./fixtures";
-import { findSlot, reconcileTeam, selectionLabels } from "./format";
+import { EMPTY_SELECTION, HOLD_SECONDS, sampleSelection } from "./fixtures";
+import { findSlot, maxQuantity } from "./format";
 import { HoldExpiredDialog } from "./hold-expired-dialog";
 import { HoldBadge } from "./hold-timer";
 import { MobileBar } from "./mobile-bar";
 import { StepConfirmation, StepPayment, CityUnavailable } from "./step-outcomes";
 import { StepPlayers } from "./step-players";
-import { StepTeam } from "./step-team";
 import { StepTeeTime } from "./step-tee-time";
 import { BOTTOM_BAR_CLEARANCE, CONTAINER, LABEL, SMALL } from "./styles";
 import {
-  PROGRESS_STEPS,
+  FLOW_STEPS,
   type BookingCity,
   type BookingDay,
   type BookingPreviewState,
   type BookingSelection,
   type BookingStep,
-  type SoldOutRule,
 } from "./types";
 
-const NOTHING_SOLD_OUT: readonly SoldOutRule[] = [];
-
-const STEPS: readonly BookingStep[] = [
-  "team",
-  "tee-time",
-  "players",
-  "payment",
-  "confirmation",
-];
+const STEPS: readonly BookingStep[] = ["tee-time", "players", "payment", "confirmation"];
 
 const STATES: readonly BookingPreviewState[] = [
   "default",
   "loading",
   "slot-sold-out",
-  "registration-sold-out",
   "hold-expiring",
   "hold-expired",
   "error",
@@ -55,22 +44,11 @@ const STATES: readonly BookingPreviewState[] = [
   "invalid",
 ];
 
-const CONTINUE_LABEL: Partial<Record<BookingStep, string>> = {
-  team: "Continue",
-  "tee-time": "Continue",
-  players: "Continue to payment",
-};
-
-/** Shorter labels for the bottom bar, so the booking line beside the button stays readable. */
-const BAR_LABEL: Partial<Record<BookingStep, string>> = {
-  ...CONTINUE_LABEL,
-  players: "Checkout",
-};
-
 function parseStep(value: string | null): BookingStep {
-  // Review was dropped from the flow; links to it land on the step that replaced it.
+  // The Registration and Review steps were dropped; links to them land on the step that took over.
+  if (value === "team") return "tee-time";
   if (value === "review") return "players";
-  return STEPS.includes(value as BookingStep) ? (value as BookingStep) : "team";
+  return STEPS.includes(value as BookingStep) ? (value as BookingStep) : "tee-time";
 }
 
 function parseState(value: string | null): BookingPreviewState {
@@ -80,7 +58,7 @@ function parseState(value: string | null): BookingPreviewState {
 export interface BookingFlowProps {
   city: BookingCity;
   days: readonly BookingDay[];
-  /** Text of the waiver signed on the Players step. */
+  /** Text of the waiver signed on the registration step. */
   waiverText: LegalPageContent;
 }
 
@@ -100,13 +78,12 @@ export function BookingFlow({ city, days: sampleDays, waiverText }: BookingFlowP
       }))
     : sampleDays;
 
-  // The flow opens empty on Registration. Later screens opened straight from the layout index
-  // start with a sample booking filled in, and Start time starts with the team but no time.
+  // The flow opens empty on the start time. Later screens opened straight from the layout index
+  // start with a sample registration filled in.
   const [selection, setSelection] = useState<BookingSelection>(() => {
     // The day picker opens on the first day, so the selection starts on it too; otherwise a
     // time picked without touching the days would never be found.
-    if (step === "team") return { ...EMPTY_SELECTION, date: sampleDays[0]?.date };
-    if (step === "tee-time") return { ...sampleSelection(sampleDays), slotId: undefined };
+    if (step === "tee-time") return { ...EMPTY_SELECTION, date: sampleDays[0]?.date };
     return sampleSelection(sampleDays);
   });
   const [signature, setSignature] = useState("");
@@ -135,25 +112,23 @@ export function BookingFlow({ city, days: sampleDays, waiverText }: BookingFlowP
     };
   }, []);
 
+  // A start time with fewer spots left lowers the count instead of turning the choice away.
   const update = (patch: Partial<BookingSelection>) =>
-    setSelection((current) => ({ ...current, ...patch }));
-
-  // "Registration sold out" closes a few sample registrations so the sold-out cards show.
-  const soldOut = state === "registration-sold-out" ? SAMPLE_SOLD_OUT : NOTHING_SOLD_OUT;
-  const updateTeam = (patch: Partial<BookingSelection>) =>
-    setSelection((current) => reconcileTeam({ ...current, ...patch }, soldOut));
+    setSelection((current) => {
+      const next = { ...current, ...patch };
+      const limit = maxQuantity(findSlot(days, next));
+      return next.quantity > limit ? { ...next, quantity: limit } : next;
+    });
 
   if (state === "city-sold-out" || state === "not-on-sale") {
     return (
       <>
-        <BookingHeader city={city} step={step} showProgress={false} />
+        <BookingHeader city={city} />
         <CityUnavailable variant={state} city={city} />
       </>
     );
   }
 
-  const labels = selectionLabels(selection);
-  const players = labels.players ?? 1;
   const holdSeconds =
     state === "hold-expiring" ? 58 : state === "hold-expired" ? 0 : HOLD_SECONDS;
   const soldOutSlot = soldOutId
@@ -161,52 +136,40 @@ export function BookingFlow({ city, days: sampleDays, waiverText }: BookingFlowP
     : undefined;
 
   const canContinue =
-    step === "team"
-      ? Boolean(selection.format && selection.division && selection.category)
-      : step === "tee-time"
-        ? Boolean(selection.slotId)
-        : step === "players"
-          ? Boolean(signature.trim()) && waiverAccepted
-          : true;
+    step === "tee-time"
+      ? Boolean(selection.slotId && selection.category && selection.quantity >= 1)
+      : step === "players"
+        ? Boolean(signature.trim()) && waiverAccepted
+        : true;
 
   // Says what's still missing, so a disabled Continue never leaves the visitor guessing.
   const blockedReason = canContinue
     ? undefined
-    : step === "team"
-      ? !selection.format
-        ? "Choose your team"
-        : !selection.division
-          ? "Choose a category"
-          : "Choose a gender"
-      : step === "tee-time"
+    : step === "tee-time"
+      ? !selection.slotId
         ? "Pick a start time"
-        : step === "players"
-          ? !signature.trim()
-            ? "Sign the waiver"
-            : "Agree to the waiver"
-          : undefined;
+        : "Choose a category"
+      : step === "players"
+        ? !signature.trim()
+          ? "Sign the waiver"
+          : "Agree to the waiver"
+        : undefined;
 
-  const progressIndex = PROGRESS_STEPS.findIndex((item) => item.step === step);
-  const previous = progressIndex > 0 ? PROGRESS_STEPS[progressIndex - 1] : undefined;
+  const stepIndex = FLOW_STEPS.findIndex((item) => item.step === step);
+  const previous = stepIndex > 0 ? FLOW_STEPS[stepIndex - 1] : undefined;
 
   const next = STEPS[STEPS.indexOf(step) + 1];
   const onContinue = () => {
     if (next) goTo(next);
   };
 
-  const inFlow = step !== "payment" && step !== "confirmation";
+  const inFlow = step === "tee-time" || step === "players";
   const holding = step === "players" && state !== "hold-expired";
   const summaryProps = { city, days, selection };
 
   return (
     <>
-      <BookingHeader
-        city={city}
-        step={step}
-        variant={step === "team" ? "photo" : "compact"}
-        onStepSelect={goTo}
-        showProgress={inFlow}
-      />
+      <BookingHeader city={city} />
 
       <div
         className={cn(
@@ -229,7 +192,7 @@ export function BookingFlow({ city, days: sampleDays, waiverText }: BookingFlowP
                 onClick={() => goTo(previous.step)}
                 className={cn(
                   LABEL,
-                  "-mt-3 mb-5 inline-flex min-h-11 items-center gap-2 text-white/70 outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-white min-[1280px]:mb-6 [@media(hover:hover)]:hover:text-white",
+                  "-mt-3 mb-5 inline-flex min-h-11 items-center gap-2 text-white outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-white min-[1280px]:mb-6 [@media(hover:hover)]:hover:text-brand",
                 )}
               >
                 <svg
@@ -247,26 +210,22 @@ export function BookingFlow({ city, days: sampleDays, waiverText }: BookingFlowP
                 days={days}
                 date={selection.date}
                 slotId={selection.slotId}
+                category={selection.category}
+                quantity={selection.quantity}
+                maxQuantity={maxQuantity(findSlot(days, selection))}
                 onDateChange={(date) => update({ date, slotId: undefined })}
                 onSlotChange={(slotId) => update({ slotId })}
+                onCategoryChange={(category) => update({ category })}
+                onQuantityChange={(quantity) => update({ quantity })}
                 soldOutSlot={soldOutSlot}
                 loading={state === "loading"}
                 sampleDatesFor={city.sampleDates ? city.city : undefined}
                 timeZone={city.timeZone}
               />
             ) : null}
-            {step === "team" ? (
-              <StepTeam
-                selection={selection}
-                soldOut={soldOut}
-                onFormatChange={(format) => updateTeam({ format })}
-                onDivisionChange={(division) => updateTeam({ division })}
-                onCategoryChange={(category) => update({ category })}
-              />
-            ) : null}
             {step === "players" ? (
               <StepPlayers
-                players={players}
+                quantity={selection.quantity}
                 holdSeconds={holdSeconds}
                 waiverText={waiverText}
                 city={city}
@@ -283,6 +242,7 @@ export function BookingFlow({ city, days: sampleDays, waiverText }: BookingFlowP
                 city={city}
                 days={days}
                 selection={selection}
+                onConfirm={() => goTo("confirmation")}
                 onBack={() => goTo("players")}
               />
             ) : null}
@@ -292,7 +252,7 @@ export function BookingFlow({ city, days: sampleDays, waiverText }: BookingFlowP
                 city={city}
                 days={days}
                 selection={selection}
-                onRetry={() => goTo("team")}
+                onRetry={() => goTo("tee-time")}
               />
             ) : null}
           </div>
@@ -307,10 +267,10 @@ export function BookingFlow({ city, days: sampleDays, waiverText }: BookingFlowP
                 onClick={onContinue}
                 className={cn(buttonVariants({ variant: "solid" }), "h-14 w-full text-[1.0625rem]")}
               >
-                {CONTINUE_LABEL[step]}
+                Continue
               </button>
               {blockedReason ? (
-                <p className={cn(SMALL, "-mt-3 text-center text-white/60")}>{blockedReason}</p>
+                <p className={cn(SMALL, "-mt-3 text-center text-white")}>{blockedReason}</p>
               ) : null}
             </aside>
           ) : null}
@@ -320,7 +280,7 @@ export function BookingFlow({ city, days: sampleDays, waiverText }: BookingFlowP
       {inFlow ? (
         <MobileBar
           {...summaryProps}
-          continueLabel={BAR_LABEL[step] ?? "Continue"}
+          continueLabel="Continue"
           canContinue={canContinue}
           blockedReason={blockedReason}
           holdSeconds={holding ? holdSeconds : undefined}

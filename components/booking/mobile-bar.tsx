@@ -6,21 +6,21 @@ import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 import { BookingSummary, type BookingSummaryProps } from "./booking-summary";
-import { findSlot, price, selectionLabels, slotTimeLabel, teamPrice } from "./format";
+import { findSlot, orderTotal, price, registrationsLabel, slotTimeLabel } from "./format";
 import { HoldBadge } from "./hold-timer";
 import { LABEL } from "./styles";
 
 export interface MobileBarProps extends BookingSummaryProps {
   continueLabel: string;
   canContinue: boolean;
-  /** Replaces the "Your booking" label while Continue is disabled. */
+  /** Replaces the "Summary" label while Continue is disabled. */
   blockedReason?: string;
   /** Seconds left on the held tee time, on the Players step. */
   holdSeconds?: number;
   onContinue: () => void;
 }
 
-/** Fixed bottom bar below 1280px: what's chosen, the total and Continue. Tap to see the full booking. */
+/** Fixed bottom bar below 1280px: what's chosen, the total and Continue. Tap to see the full summary. */
 export function MobileBar({
   continueLabel,
   canContinue,
@@ -31,9 +31,11 @@ export function MobileBar({
 }: MobileBarProps) {
   const [open, setOpen] = useState(false);
   const slot = findSlot(summary.days, summary.selection);
-  const labels = selectionLabels(summary.selection);
-  const total = teamPrice(summary.selection);
-  const line = [slot ? slotTimeLabel(slot.time, summary.city) : undefined, labels.format]
+  const total = orderTotal(summary.selection);
+  const line = [
+    slot ? slotTimeLabel(slot.time, summary.city) : undefined,
+    registrationsLabel(summary.selection.quantity),
+  ]
     .filter(Boolean)
     .join(" · ");
 
@@ -69,11 +71,11 @@ export function MobileBar({
               className={cn(
                 LABEL,
                 "flex max-w-full items-center gap-1 whitespace-nowrap",
-                blockedReason && !open ? "text-brand" : "text-white/60",
+                blockedReason && !open ? "text-brand" : "text-white",
               )}
             >
               <span className="truncate">
-                {open ? "Hide booking" : (blockedReason ?? "Your booking")}
+                {open ? "Hide summary" : (blockedReason ?? "Summary")}
               </span>
               <svg
                 aria-hidden="true"
@@ -84,7 +86,7 @@ export function MobileBar({
               </svg>
             </span>
             <span className="w-full truncate font-display text-[1.375rem] leading-[1.15] uppercase">
-              {total === undefined ? line || "Nothing yet" : `${price(total)}${line ? ` · ${line}` : ""}`}
+              {`${price(total)} · ${line}`}
             </span>
 
           </button>

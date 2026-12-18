@@ -23,24 +23,27 @@ function useHoldCountdown(seconds: number) {
   };
 }
 
-/** One line for the bottom bar and the desktop summary, so the hold never scrolls out of sight. */
+/**
+ * Just the clock and the time left, for the bottom bar and the desktop summary, so the hold
+ * never scrolls out of sight. The step itself says what is being held.
+ */
 export function HoldBadge({ seconds, className }: { seconds: number; className?: string }) {
   const { label, urgent } = useHoldCountdown(seconds);
   return (
     <p
       aria-hidden="true"
-      className={cn(LABEL, "flex items-center gap-2", urgent ? "text-brand" : "text-white/70", className)}
+      className={cn(LABEL, "flex items-center gap-2", urgent ? "text-brand" : "text-white", className)}
     >
       <svg viewBox="0 0 24 24" className="size-3.5 shrink-0 fill-none stroke-current stroke-2">
         <circle cx="12" cy="13" r="8" />
         <path d="M12 9v4l2.5 2.5M9 2h6" />
       </svg>
-      Tee time held <span className="tabular-nums text-white">{label}</span>
+      <span className="tabular-nums">{label}</span>
     </p>
   );
 }
 
-/** Visual countdown for the held tee time. In the layout preview it only counts down locally. */
+/** Visual countdown for the held start time. In the layout preview it only counts down locally. */
 export function HoldTimer({ seconds }: { seconds: number }) {
   const { label, urgent } = useHoldCountdown(seconds);
 
@@ -56,7 +59,7 @@ export function HoldTimer({ seconds }: { seconds: number }) {
         <path d="M12 9v4l2.5 2.5M9 2h6" />
       </svg>
       <p className={cn(SMALL, "text-white")}>
-        {urgent ? "Hurry, your tee time is held for " : "We're holding your tee time for "}
+        {urgent ? "Hurry, your start time is held for " : "We're holding your start time for "}
         <span className={cn("font-medium tabular-nums", urgent && "text-brand")}>
           {label}
         </span>

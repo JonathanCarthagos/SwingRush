@@ -5,19 +5,46 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 
 import { formatUsPhone, usPhoneError } from "./format";
-import { FIELD_BOX, FIELD_ERROR, LABEL, SMALL } from "./styles";
+import { FIELD_BOX, FIELD_ERROR, FIELD_INSET, FIELD_PLACEHOLDER, SMALL } from "./styles";
+
+/** Small name in the top-left corner of a focused or filled field. */
+const FLOATING_LABEL =
+  "pointer-events-none absolute top-[0.4rem] font-nav text-[0.625rem] uppercase leading-none tracking-[0.08em] text-black [transition:opacity_180ms_cubic-bezier(0.23,1,0.32,1),translate_180ms_cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none peer-placeholder-shown:translate-y-1 peer-placeholder-shown:opacity-0 group-focus-within:translate-y-0! group-focus-within:opacity-100! min-[768px]:top-[clamp(0.4rem,calc(0.1rem+0.6vw),0.6rem)] min-[768px]:text-[clamp(0.625rem,calc(0.4rem+0.45vw),0.75rem)] min-[1280px]:top-[0.6rem] min-[1280px]:text-[0.75rem]";
+
+/** The name at full size while the field is empty and not focused, like the waitlist. */
+const RESTING_NAME = cn(
+  "pointer-events-none absolute inset-y-0 hidden items-center whitespace-nowrap text-black peer-placeholder-shown:flex group-focus-within:hidden!",
+  FIELD_INSET,
+  FIELD_PLACEHOLDER,
+);
 
 interface FieldShellProps {
   id: string;
   label: string;
   hint?: string;
   error?: string;
+  required: boolean;
   className?: string;
+  /** Drawn over the field once it is focused or filled, like the +1 of a phone number. */
+  prefix?: React.ReactNode;
   children: (describedBy: string | undefined) => React.ReactNode;
 }
 
-/** Label, the control, the error, then an optional hint. Hint and error are read with the field. */
-function FieldShell({ id, label, hint, error, className, children }: FieldShellProps) {
+/**
+ * The control with its name inside, the error, then an optional hint. The name is the real
+ * label, tied to the input for screen readers; the big copy shown in an empty field is only
+ * drawn. Hint and error are read with the field.
+ */
+function FieldShell({
+  id,
+  label,
+  hint,
+  error,
+  required,
+  className,
+  prefix,
+  children,
+}: FieldShellProps) {
   const describedBy =
     [hint ? `${id}-hint` : undefined, error ? `${id}-error` : undefined]
       .filter(Boolean)
@@ -25,14 +52,17 @@ function FieldShell({ id, label, hint, error, className, children }: FieldShellP
 
   return (
     <div className={cn("flex flex-col gap-2", className)}>
-      <label htmlFor={id} className={cn(LABEL, "text-white/75")}>
-        {label}
-        <span aria-hidden="true" className="text-brand">
-          {" "}
-          *
+      <div className="group relative">
+        {children(describedBy)}
+        {prefix}
+        <label htmlFor={id} className={cn(FLOATING_LABEL, FIELD_INSET)}>
+          {label}
+        </label>
+        <span aria-hidden="true" className={RESTING_NAME}>
+          {label}
+          {required ? <RequiredMark /> : null}
         </span>
-      </label>
-      {children(describedBy)}
+      </div>
       {error ? (
         <p id={`${id}-error`} className={FIELD_ERROR}>
           {error}
@@ -40,11 +70,25 @@ function FieldShell({ id, label, hint, error, className, children }: FieldShellP
       ) : null}
       {/* Below the field, so inputs in the same row stay level. */}
       {hint ? (
-        <p id={`${id}-hint`} className={cn(SMALL, "text-white/55")}>
+        <p id={`${id}-hint`} className={cn(SMALL, "text-white")}>
           {hint}
         </p>
       ) : null}
     </div>
+  );
+}
+
+/** The display face ships without an asterisk, so the mark is drawn to its weight and slant. */
+function RequiredMark() {
+  return (
+    <svg
+      viewBox="0 0 20 20"
+      className="ml-[0.05em] size-[0.4em] shrink-0 -translate-y-[0.32em] -skew-x-12 fill-brand"
+    >
+      {[0, 60, 120].map((angle) => (
+        <rect key={angle} x="7.4" y="0" width="5.2" height="20" transform={`rotate(${angle} 10 10)`} />
+      ))}
+    </svg>
   );
 }
 
@@ -60,6 +104,9 @@ export interface FieldProps {
   /** Controlled value, for a field the flow reads (the waiver signature). */
   value?: string;
   onValueChange?: (value: string) => void;
+  /** A value filled in for the visitor, like the date of a signature. */
+  readOnly?: boolean;
+  required?: boolean;
   className?: string;
 }
 
@@ -73,16 +120,27 @@ export function Field({
   defaultValue,
   value,
   onValueChange,
+  readOnly = false,
+  required = !readOnly,
   className,
 }: FieldProps) {
   return (
-    <FieldShell id={id} label={label} hint={hint} error={error} className={className}>
+    <FieldShell
+      id={id}
+      label={label}
+      hint={hint}
+      error={error}
+      required={required}
+      className={className}
+    >
       {(describedBy) => (
         <input
           id={id}
           name={id}
           type={type}
-          required
+          required={required}
+          readOnly={readOnly}
+          placeholder=" "
           autoComplete={autoComplete}
           autoCapitalize={type === "email" ? "none" : undefined}
           spellCheck={false}
@@ -92,7 +150,9 @@ export function Field({
                 onChange: (event: React.ChangeEvent<HTMLInputElement>) =>
                   onValueChange(event.target.value),
               }
-            : { defaultValue })}
+            : readOnly
+              ? { value: value ?? "" }
+              : { defaultValue })}
           aria-invalid={error ? true : undefined}
           aria-describedby={describedBy}
           className={cn(FIELD_BOX, type === "email" && "normal-case")}
@@ -149,15 +209,26 @@ export function PhoneField({
   }, [value]);
 
   return (
-    <FieldShell id={id} label={label} hint={hint} error={error}>
+    <FieldShell
+      id={id}
+      label={label}
+      hint={hint}
+      error={error}
+      required
+      prefix={
+        <span
+          aria-hidden="true"
+          className={cn(
+            FIELD_INSET,
+            FIELD_PLACEHOLDER,
+            "pointer-events-none absolute inset-y-0 flex items-center pt-[0.72em] text-black peer-placeholder-shown:opacity-0 group-focus-within:opacity-100!",
+          )}
+        >
+          +1
+        </span>
+      }
+    >
       {(describedBy) => (
-        <div className="relative">
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 left-3 flex items-center font-display text-[1.375rem] text-black/45 min-[768px]:left-[clamp(0.75rem,calc(0.375rem+0.78125vw),1rem)] min-[768px]:text-[clamp(1.375rem,calc(0.53125rem+1.7578vw),1.9375rem)] min-[1280px]:left-4 min-[1280px]:text-[1.9375rem]"
-          >
-            +1
-          </span>
           <input
             ref={inputRef}
             id={id}
@@ -169,7 +240,7 @@ export function PhoneField({
             // Room for a pasted "+1 (212) 555.0142" before it's reformatted.
             maxLength={17}
             pattern="[2-9][0-9]{2}-[2-9][0-9]{2}-[0-9]{4}"
-            placeholder="212-555-0142"
+            placeholder=" "
             value={value}
             onChange={(event) => {
               const input = event.currentTarget;
@@ -186,7 +257,6 @@ export function PhoneField({
               "pl-[1.8em] min-[768px]:pl-[1.8em] min-[1280px]:pl-[1.8em]",
             )}
           />
-        </div>
       )}
     </FieldShell>
   );

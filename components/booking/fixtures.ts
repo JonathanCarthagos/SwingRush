@@ -1,16 +1,7 @@
 import type { IsoDate } from "@/types/location-detail";
 import type { LocationDateRange } from "@/types/locations";
 
-import type {
-  BookingDay,
-  BookingSelection,
-  Division,
-  SlotAvailability,
-  SoldOutRule,
-  TeamCategory,
-  TeamFormat,
-  TeeTimeSlot,
-} from "./types";
+import type { BookingDay, BookingSelection, Category, SlotAvailability, TeeTimeSlot } from "./types";
 
 // Sample data for the layout preview only. Real tee times, prices and availability come from
 // the ticketing provider once the layouts are approved.
@@ -29,7 +20,7 @@ const SAMPLE_DATES = {
 
 const MAX_DAYS = 7;
 const FIRST_TEE_MINUTES = 9 * 60;
-const LAST_TEE_MINUTES = 20 * 60 + 45;
+const LAST_TEE_MINUTES = 19 * 60;
 const TEE_INTERVAL_MINUTES = 15;
 
 function toIsoDate(date: Date): IsoDate {
@@ -92,59 +83,28 @@ export function buildSampleDays(
   return eachDay(range).map((date, index) => ({ date, slots: sampleSlots(date, index) }));
 }
 
-export const DIVISIONS = [
+export const CATEGORIES = [
   {
-    value: "open",
-    label: "Open",
-    eyebrow: "Recreational",
+    value: "recreational",
+    label: "Recreational",
     description:
       "For every golfer. Finish all 10 challenges in under 60 minutes to become a Swingrusher.",
   },
   {
-    value: "elite",
-    label: "Elite",
-    eyebrow: "Handicap under 10",
-    description:
-      "For low handicappers chasing the fastest times and the top of the leaderboard.",
+    value: "competitive",
+    label: "Competitive",
+    description: "For low handicappers chasing the fastest times and the top of the leaderboard.",
   },
-] as const satisfies readonly {
-  value: Division;
-  label: string;
-  eyebrow: string;
-  description: string;
-}[];
+] as const satisfies readonly { value: Category; label: string; description: string }[];
 
-export const FORMATS = [
-  { value: "singles", label: "Singles", players: 1 },
-  { value: "doubles", label: "Doubles", players: 2 },
-  { value: "foursome", label: "Foursome", players: 4 },
-] as const satisfies readonly {
-  value: TeamFormat;
-  label: string;
-  players: number;
-}[];
+/** Price of one registration in US dollars, fees included. Same for every start time and category. */
+export const PRICE_PER_REGISTRATION = 125;
 
-export const CATEGORIES = [
-  { value: "mens", label: "Men's" },
-  { value: "womens", label: "Women's" },
-  { value: "mixed", label: "Mixed" },
-] as const satisfies readonly { value: TeamCategory; label: string }[];
+/** Sample cap on registrations per purchase. The real limit comes from the ticketing provider. */
+export const MAX_REGISTRATIONS = 8;
 
-/** Sample prices per team, in US dollars. Placeholders until the real price list is set. */
-export const SAMPLE_PRICES: Record<Division, Record<TeamFormat, number>> = {
-  open: { singles: 79, doubles: 149, foursome: 279 },
-  elite: { singles: 99, doubles: 189, foursome: 359 },
-};
-
-/**
- * Sold-out registrations for the "registration-sold-out" preview state: every foursome, elite
- * doubles, and women's recreational doubles. Everything is open in the default state.
- */
-export const SAMPLE_SOLD_OUT: readonly SoldOutRule[] = [
-  { format: "foursome" },
-  { format: "doubles", division: "elite" },
-  { format: "doubles", division: "open", category: "womens" },
-];
+/** Spots a "few left" start time still has in the sample data. */
+export const FEW_LEFT_SPOTS = 2;
 
 export const HOLD_SECONDS = 10 * 60;
 
@@ -157,12 +117,11 @@ export function sampleSelection(days: readonly BookingDay[]): BookingSelection {
   return {
     date: day?.date,
     slotId: slot?.id,
-    division: "open",
-    format: "doubles",
-    category: "mixed",
+    category: "recreational",
+    quantity: 2,
   };
 }
 
-export const EMPTY_SELECTION: BookingSelection = {};
+export const EMPTY_SELECTION: BookingSelection = { quantity: 1 };
 
 export const SAMPLE_ORDER_NUMBER = "SR-24817";

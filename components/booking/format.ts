@@ -1,16 +1,7 @@
 import type { IsoDate } from "@/types/location-detail";
 
-import { CATEGORIES, DIVISIONS, FORMATS, SAMPLE_PRICES } from "./fixtures";
-import type {
-  BookingCity,
-  BookingDay,
-  BookingSelection,
-  Division,
-  SoldOutRule,
-  TeamCategory,
-  TeamFormat,
-  TeeTimeSlot,
-} from "./types";
+import { CATEGORIES, FEW_LEFT_SPOTS, MAX_REGISTRATIONS, PRICE_PER_REGISTRATION } from "./fixtures";
+import type { BookingCity, BookingDay, BookingSelection, TeeTimeSlot } from "./types";
 
 const weekdayFormatter = new Intl.DateTimeFormat("en-US", {
   weekday: "short",
@@ -110,100 +101,25 @@ export function findSlot(
     ?.slots.find((slot) => slot.id === selection.slotId);
 }
 
-export function teamPrice(selection: BookingSelection) {
-  if (!selection.division || !selection.format) return undefined;
-  return SAMPLE_PRICES[selection.division][selection.format];
+/** Price of the order: one registration per golfer, fees included. */
+export function orderTotal(selection: BookingSelection) {
+  return selection.quantity * PRICE_PER_REGISTRATION;
 }
 
-/** Genders a team can enter as. A singles team has one player, so it can't be mixed. */
-export function categoriesFor(format: TeamFormat | undefined) {
-  return format === "singles"
-    ? CATEGORIES.filter((category) => category.value !== "mixed")
-    : CATEGORIES;
+/** How many registrations the chosen start time can still take in one purchase. */
+export function maxQuantity(slot: TeeTimeSlot | undefined) {
+  return slot?.availability === "few_left" ? FEW_LEFT_SPOTS : MAX_REGISTRATIONS;
 }
 
-export function isCategorySoldOut(
-  rules: readonly SoldOutRule[],
-  format: TeamFormat,
-  division: Division,
-  category: TeamCategory,
-) {
-  return rules.some(
-    (rule) =>
-      rule.format === format &&
-      (rule.division === undefined || rule.division === division) &&
-      (rule.category === undefined || rule.category === category),
-  );
-}
-
-/** A division is gone for a team size once every gender in it is gone. */
-export function isDivisionSoldOut(
-  rules: readonly SoldOutRule[],
-  format: TeamFormat,
-  division: Division,
-) {
-  return categoriesFor(format).every((category) =>
-    isCategorySoldOut(rules, format, division, category.value),
-  );
-}
-
-/** A team size is gone once every division in it is gone. */
-export function isFormatSoldOut(rules: readonly SoldOutRule[], format: TeamFormat) {
-  return DIVISIONS.every((division) => isDivisionSoldOut(rules, format, division.value));
-}
-
-/**
- * The price a team-size card can promise. Exact once the visitor has picked a division that
- * this size still offers; otherwise the lowest price among the divisions still open, marked
- * "from". Undefined when the size is sold out.
- */
-export function formatPrice(
-  rules: readonly SoldOutRule[],
-  format: TeamFormat,
-  division: Division | undefined,
-): { amount: number; from: boolean } | undefined {
-  if (division && !isDivisionSoldOut(rules, format, division)) {
-    return { amount: SAMPLE_PRICES[division][format], from: false };
-  }
-  const open = DIVISIONS.filter((item) => !isDivisionSoldOut(rules, format, item.value));
-  if (open.length === 0) return undefined;
-  const amounts = open.map((item) => SAMPLE_PRICES[item.value][format]);
-  return { amount: Math.min(...amounts), from: new Set(amounts).size > 1 };
-}
-
-/**
- * Keeps the later team choices that still exist after an earlier one changes, and drops the
- * rest: mixed once the team is singles, and anything now sold out.
- */
-export function reconcileTeam(
-  selection: BookingSelection,
-  rules: readonly SoldOutRule[],
-): BookingSelection {
-  const { format } = selection;
-  if (!format) return { ...selection, division: undefined, category: undefined };
-  const division =
-    selection.division && !isDivisionSoldOut(rules, format, selection.division)
-      ? selection.division
-      : undefined;
-  const category =
-    division &&
-    selection.category &&
-    categoriesFor(format).some((item) => item.value === selection.category) &&
-    !isCategorySoldOut(rules, format, division, selection.category)
-      ? selection.category
-      : undefined;
-  return { ...selection, division, category };
+/** "1 registration", "3 registrations". */
+export function registrationsLabel(quantity: number) {
+  return `${quantity} ${quantity === 1 ? "registration" : "registrations"}`;
 }
 
 export function selectionLabels(selection: BookingSelection) {
-  const division = DIVISIONS.find((item) => item.value === selection.division);
-  const format = FORMATS.find((item) => item.value === selection.format);
-  const category = CATEGORIES.find((item) => item.value === selection.category);
   return {
-    division: division?.label,
-    format: format?.label,
-    category: category?.label,
-    players: format?.players,
+    category: CATEGORIES.find((item) => item.value === selection.category)?.label,
+    registrations: registrationsLabel(selection.quantity),
   };
 }
 
@@ -238,14 +154,4 @@ export function usPhoneError(value: string) {
   if (/^[01]/.test(digits)) return "Check the area code";
   if (/^[01]/.test(digits.slice(3))) return "Check the number after the area code";
   return undefined;
-}
-
-/** $149 → "$74.50" per player. */
-export function pricePerPlayer(total: number, players: number) {
-  return new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: "USD",
-    minimumFractionDigits: (total / players) % 1 === 0 ? 0 : 2,
-    maximumFractionDigits: 2,
-  }).format(total / players);
 }

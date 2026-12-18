@@ -20,27 +20,25 @@ const GROUPS = [
   {
     title: "The flow",
     items: [
-      { label: "1. Registration", query: "step=team", note: "Participant type, category and gender" },
-      { label: "2. Start time", query: "step=tee-time", note: "Pick a day and a time" },
-      { label: "3. Players", query: "step=players", note: "Buyer and teammates, with a held tee time" },
-      { label: "Payment handoff", query: "step=payment", note: "On the way to the secure page" },
-      { label: "Confirmation", query: "step=confirmation", note: "Booked" },
+      { label: "1. Start time", query: "step=tee-time", note: "Day, start time, category and registrations" },
+      { label: "2. Your registration", query: "step=players", note: "Buyer details, updates and the waiver" },
+      { label: "3. Confirm details", query: "step=payment", note: "Last look before the secure payment page" },
+      { label: "Confirmation", query: "step=confirmation", note: "Registered" },
     ],
   },
   {
     title: "States",
     items: [
-      { label: "Registration options sold out", query: "step=team&state=registration-sold-out", note: "Foursome, elite doubles and women's recreational doubles" },
-      { label: "Loading tee times", query: "step=tee-time&state=loading", note: "Placeholders while times load" },
-      { label: "Tee time just sold out", query: "step=tee-time&state=slot-sold-out", note: "With the closest open times" },
+      { label: "Loading start times", query: "step=tee-time&state=loading", note: "Placeholders while times load" },
+      { label: "Start time just sold out", query: "step=tee-time&state=slot-sold-out", note: "With the closest open times" },
       { label: "Hold about to expire", query: "step=players&state=hold-expiring", note: "Under a minute left" },
-      { label: "Hold expired", query: "step=players&state=hold-expired", note: "The tee time was released" },
+      { label: "Hold expired", query: "step=players&state=hold-expired", note: "The start time was released" },
       { label: "Fields to fix", query: "step=players&state=invalid", note: "Missing name, short email and phone" },
       { label: "Something went wrong", query: "step=players&state=error", note: "Generic error, hold kept" },
       { label: "Payment pending", query: "step=confirmation&state=pending", note: "Waiting for the payment to clear" },
       { label: "Payment failed", query: "step=confirmation&state=failed", note: "Declined or timed out" },
-      { label: "City sold out", query: "state=city-sold-out", note: "Every tee time is gone" },
-      { label: "Not on sale yet", query: "state=not-on-sale", note: "Before tee times open" },
+      { label: "City sold out", query: "state=city-sold-out", note: "Every start time is gone" },
+      { label: "Not on sale yet", query: "state=not-on-sale", note: "Before registration opens" },
     ],
   },
 ] as const;
@@ -58,15 +56,15 @@ export default async function BookingReviewPage({ params }: ReviewPageProps) {
         <header className="flex flex-col gap-4">
           <p className={cn(LABEL, "text-brand")}>Layout review · sample data · nothing is booked</p>
           <h1 className={DISPLAY_TITLE}>Booking screens</h1>
-          <p className={cn(SMALL, "max-w-[44rem] text-white/75")}>
-            Every screen and state of the {city.city} booking flow. Prices, tee times and
+          <p className={cn(SMALL, "max-w-[44rem] text-white")}>
+            Every screen and state of the {city.city} booking flow. Prices, start times and
             availability are placeholders. Open each one on your phone and on a computer.
           </p>
         </header>
 
         {GROUPS.map((group) => (
           <section key={group.title} className="flex flex-col gap-4">
-            <h2 className={cn(LABEL, "text-white/60")}>{group.title}</h2>
+            <h2 className={cn(LABEL, "text-white")}>{group.title}</h2>
             <ul className="grid gap-2 min-[768px]:grid-cols-2 min-[1280px]:grid-cols-3">
               {group.items.map((item) => (
                 <li key={item.query}>
@@ -77,7 +75,7 @@ export default async function BookingReviewPage({ params }: ReviewPageProps) {
                     <span className="font-display text-[1.75rem] uppercase leading-[0.95] min-[1280px]:text-[2.25rem]">
                       {item.label}
                     </span>
-                    <span className={cn(SMALL, "opacity-75")}>{item.note}</span>
+                    <span className={SMALL}>{item.note}</span>
                   </Link>
                 </li>
               ))}
