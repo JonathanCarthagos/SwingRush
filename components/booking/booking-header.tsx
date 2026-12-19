@@ -24,9 +24,10 @@ export function BookingHeader({ city }: BookingHeaderProps) {
         </p>
       </div>
 
-      <div className={cn(CONTAINER, "flex flex-col gap-3 pt-8 min-[768px]:pt-12 min-[1280px]:gap-4 min-[1280px]:pt-16")}>
+      {/* White sits on the wrapper: cn() would read text-white and text-ramp-subhead as one color and drop the size. */}
+      <div className={cn(CONTAINER, "flex flex-col gap-3 pt-8 text-white min-[768px]:pt-12 min-[1280px]:gap-4 min-[1280px]:pt-16")}>
         <h1 className={DISPLAY_TITLE}>{city.city}</h1>
-        <p className={cn(SUBHEAD, "text-white")}>
+        <p className={SUBHEAD}>
           <span className="block font-bold">{city.datesLabel}</span>
           {city.venueName ? (
             <span className="block" translate="no">
