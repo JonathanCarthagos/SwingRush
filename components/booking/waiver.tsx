@@ -158,7 +158,7 @@ export function Waiver({
 
       <fieldset className="flex flex-col gap-4">
         <legend className={cn(LABEL, "mb-3 text-white")}>Sign the waiver</legend>
-        <div className="grid gap-4 min-[768px]:grid-cols-[2fr_1fr]">
+        <div className="grid gap-4">
           <Field
             id="waiver-signature"
             label="Your full name"

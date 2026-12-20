@@ -83,7 +83,7 @@ function RequiredMark() {
   return (
     <svg
       viewBox="0 0 20 20"
-      className="ml-[0.05em] size-[0.4em] shrink-0 -translate-y-[0.32em] -skew-x-12 fill-brand"
+      className="ml-[0.05em] size-[0.4em] shrink-0 -translate-y-[0.32em] -skew-x-12 fill-current"
     >
       {[0, 60, 120].map((angle) => (
         <rect key={angle} x="7.4" y="0" width="5.2" height="20" transform={`rotate(${angle} 10 10)`} />
