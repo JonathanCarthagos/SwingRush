@@ -57,7 +57,7 @@ export function StepPayment({ city, days, selection, onConfirm, onBack }: StepPa
             "min-h-11 text-white underline underline-offset-4 outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-white [@media(hover:hover)]:hover:text-brand",
           )}
         >
-          Back to your registration
+          Back to your details
         </button>
       </div>
     </div>

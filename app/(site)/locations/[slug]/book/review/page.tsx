@@ -21,7 +21,7 @@ const GROUPS = [
     title: "The flow",
     items: [
       { label: "1. Start time", query: "step=tee-time", note: "Day, start time, category and registrations" },
-      { label: "2. Your registration", query: "step=players", note: "Buyer details, updates and the waiver" },
+      { label: "2. Your details", query: "step=players", note: "Buyer details, updates and the waiver" },
       { label: "3. Confirm details", query: "step=payment", note: "Last look before the secure payment page" },
       { label: "Confirmation", query: "step=confirmation", note: "Registered" },
     ],

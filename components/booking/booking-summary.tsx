@@ -10,7 +10,7 @@ export interface BookingSummaryProps {
   days: readonly BookingDay[];
   selection: BookingSelection;
   className?: string;
-  /** Hides the "Summary" title where the page already names the section. */
+  /** Hides the "Your registration" title where the page already names the section. */
   showTitle?: boolean;
 }
 
@@ -38,8 +38,8 @@ export function BookingSummary({
   ];
 
   return (
-    <section aria-label="Summary" className={cn("flex flex-col", className)}>
-      {showTitle ? <h2 className={cn(CARD_TITLE, "mb-5")}>Summary</h2> : null}
+    <section aria-label="Your registration" className={cn("flex flex-col", className)}>
+      {showTitle ? <h2 className={cn(CARD_TITLE, "mb-5")}>Your registration</h2> : null}
       <dl className="flex flex-col">
         {rows.map((row) => (
           <div

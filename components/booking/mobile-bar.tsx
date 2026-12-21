@@ -13,7 +13,7 @@ import { CONTINUE_BLOCKED, LABEL } from "./styles";
 export interface MobileBarProps extends BookingSummaryProps {
   continueLabel: string;
   canContinue: boolean;
-  /** Replaces the "Summary" label while Continue is disabled. */
+  /** Replaces the "Your registration" label while Continue is disabled. */
   blockedReason?: string;
   /** Seconds left on the held tee time, on the Players step. */
   holdSeconds?: number;
@@ -75,7 +75,7 @@ export function MobileBar({
               )}
             >
               <span className="truncate">
-                {open ? "Hide summary" : (blockedReason ?? "Summary")}
+                {open ? "Hide" : (blockedReason ?? "Your registration")}
               </span>
               <svg
                 aria-hidden="true"

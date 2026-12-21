@@ -43,7 +43,7 @@ export function StepPlayers({
   return (
     <div className={cn("flex flex-col", STACK_GAP)}>
       <div className="flex flex-col gap-3">
-        <h2 className={STEP_TITLE}>Your Registration</h2>
+        <h2 className={STEP_TITLE}>Your details</h2>
         <p className={cn(SMALL, "max-w-[40rem] text-white")}>
           {quantity > 1
             ? "Enter your details. After you pay, we’ll email you a link to share with your group so everyone can add their own."

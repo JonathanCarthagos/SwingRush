@@ -8,7 +8,7 @@ export type BookingStep = "tee-time" | "players" | "payment" | "confirmation";
  */
 export const FLOW_STEPS = [
   { step: "tee-time", label: "Start time" },
-  { step: "players", label: "Your registration" },
+  { step: "players", label: "Your details" },
   { step: "payment", label: "Confirm details" },
 ] as const satisfies readonly { step: BookingStep; label: string }[];
 
