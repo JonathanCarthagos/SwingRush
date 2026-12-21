@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 import { BookingSummary, type BookingSummaryProps } from "./booking-summary";
 import { findSlot, orderTotal, price, registrationsLabel, slotTimeLabel } from "./format";
 import { HoldBadge } from "./hold-timer";
-import { LABEL } from "./styles";
+import { CONTINUE_BLOCKED, LABEL } from "./styles";
 
 export interface MobileBarProps extends BookingSummaryProps {
   continueLabel: string;
@@ -94,7 +94,7 @@ export function MobileBar({
             type="button"
             disabled={!canContinue}
             onClick={onContinue}
-            className={cn(buttonVariants({ variant: "solid" }), "h-12 shrink-0 px-5 text-[0.9375rem]")}
+            className={cn(buttonVariants({ variant: "solid" }), CONTINUE_BLOCKED, "h-12 shrink-0 px-5 text-[0.9375rem]")}
           >
             {continueLabel}
           </button>

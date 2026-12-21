@@ -68,3 +68,9 @@ export const FIELD_ERROR =
 
 /** Mobile and tablet keep room under the content for the fixed bottom bar. */
 export const BOTTOM_BAR_CLEARANCE = "pb-36 min-[1280px]:pb-20";
+
+/**
+ * Continue while a choice is missing: dark red with white text instead of the shared button's 50%
+ * fade, which read as gray. The reason it's blocked shows below it.
+ */
+export const CONTINUE_BLOCKED = "disabled:opacity-100 disabled:bg-brand-deep disabled:text-white";

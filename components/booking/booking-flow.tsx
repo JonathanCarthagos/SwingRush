@@ -18,7 +18,7 @@ import { MobileBar } from "./mobile-bar";
 import { StepConfirmation, StepPayment, CityUnavailable } from "./step-outcomes";
 import { StepPlayers } from "./step-players";
 import { StepTeeTime } from "./step-tee-time";
-import { BOTTOM_BAR_CLEARANCE, CONTAINER, LABEL, SMALL } from "./styles";
+import { BOTTOM_BAR_CLEARANCE, CONTAINER, CONTINUE_BLOCKED, LABEL, SMALL } from "./styles";
 import {
   FLOW_STEPS,
   type BookingCity,
@@ -265,7 +265,7 @@ export function BookingFlow({ city, days: sampleDays, waiverText }: BookingFlowP
                 type="button"
                 disabled={!canContinue}
                 onClick={onContinue}
-                className={cn(buttonVariants({ variant: "solid" }), "h-14 w-full text-[1.0625rem]")}
+                className={cn(buttonVariants({ variant: "solid" }), CONTINUE_BLOCKED, "h-14 w-full text-[1.0625rem]")}
               >
                 Continue
               </button>
