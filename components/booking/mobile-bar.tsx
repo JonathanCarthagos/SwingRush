@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { Fragment, useState } from "react";
 
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -32,12 +32,10 @@ export function MobileBar({
   const [open, setOpen] = useState(false);
   const slot = findSlot(summary.days, summary.selection);
   const total = orderTotal(summary.selection);
-  const line = [
+  const details = [
     slot ? slotTimeLabel(slot.time, summary.city) : undefined,
     registrationsLabel(summary.selection.quantity),
-  ]
-    .filter(Boolean)
-    .join(" · ");
+  ].filter((part): part is string => Boolean(part));
 
   return (
     <div className="fixed inset-x-0 bottom-0 z-40 min-[1280px]:hidden">
@@ -85,8 +83,20 @@ export function MobileBar({
                 <path d="M1 7l5-5 5 5" />
               </svg>
             </span>
-            <span className="w-full truncate font-display text-[1.375rem] leading-[1.15] uppercase">
-              {`${price(total)} · ${line}`}
+            {/* The total stays in the display face; the start time and count sit beside it in the
+                body face and drop to their own line when the phone is too narrow, so nothing is cut. */}
+            <span className="flex w-full flex-wrap items-baseline gap-x-2">
+              <span className="font-display text-[1.375rem] leading-[1.15] uppercase">{price(total)}</span>
+              {details.length ? (
+                <span className="font-body text-[0.875rem] leading-[1.3] text-white">
+                  {details.map((part, index) => (
+                    <Fragment key={part}>
+                      {index ? " · " : null}
+                      <span className="whitespace-nowrap">{part}</span>
+                    </Fragment>
+                  ))}
+                </span>
+              ) : null}
             </span>
 
           </button>
